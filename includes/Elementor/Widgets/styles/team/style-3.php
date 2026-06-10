@@ -58,7 +58,7 @@ $scSocialIcons = $settings['sc_social_icons'] ?? [];
     <?php if (!empty($sc_name)): printf(
         '<%1$s %2$s>%3$s</%1$s>',
         tag_escape($settings['sc_tag']),
-        $this->get_render_attribute_string('name_args'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        $this->get_render_attribute_string('name_args'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by Elementor get_render_attribute_string().
         wp_kses_post($sc_name)
       );
     endif; ?>

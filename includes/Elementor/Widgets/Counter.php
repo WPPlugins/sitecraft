@@ -1,6 +1,6 @@
 <?php
 
-namespace TSCraft\Elementor\Widgets;
+namespace SiteCraft\Elementor\Widgets;
 
 /**
  * Counter Elementor Widget
@@ -14,7 +14,7 @@ use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
-use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -33,12 +33,12 @@ class Counter extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tscraft-frontend', 'sc-counter'];
+    return ['sitecraft-frontend', 'sc-counter'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tscraft-frontend', 'sc-counter'];
+    return ['sitecraft-frontend', 'sc-counter'];
   }
 
   protected function is_dynamic_content(): bool {

@@ -7,9 +7,9 @@
  * @since 1.0.0
  */
 
-namespace TSCraft\Elementor\Widgets\Nav_Menu;
+namespace SiteCraft\Elementor\Widgets\Nav_Menu;
 
-use TSCraft\Sc_Theme_Builder;
+use SiteCraft\Sc_Theme_Builder;
 
 if (!defined('ABSPATH')) {
   exit; // Exit if accessed directly

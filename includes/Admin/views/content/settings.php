@@ -14,14 +14,14 @@ if (!current_user_can('manage_options')) {
   return;
 }
 
-$config = \TSCraft\tscraft_get_config();
-$settings = \TSCraft\tscraft_get_settings();
+$config = \SiteCraft\sitecraft_get_config();
+$settings = \SiteCraft\sitecraft_get_settings();
 $advanced_settings = $settings['advanced_settings'] ?? [];
 $advanced_config = $config['advanced']['elements'] ?? [];
-$is_pro = \TSCraft\tscraft_is_pro_active();
+$is_pro = \SiteCraft\sitecraft_is_pro_active();
 ?>
 
-<div class="tscraft-tab-content sc-settings-page sc_tab_content" data-tab="advanced">
+<div class="sitecraft-tab-content sc-settings-page sc_tab_content" data-tab="advanced">
   <div class="sc_tab_content_header">
     <div class="header_heading">
       <div class="header_icon">
@@ -122,11 +122,11 @@ $is_pro = \TSCraft\tscraft_is_pro_active();
                 <?php if (!$is_upcoming): ?>
                   <!-- toggle switcher -->
                   <label class="sc_card_switcher sc_switcher">
-                    <input type="checkbox" class="tscraft-advanced-toggle" data-setting="<?php echo esc_attr($setting_key); ?>"
+                    <input type="checkbox" class="sitecraft-advanced-toggle" data-setting="<?php echo esc_attr($setting_key); ?>"
                       data-pro="<?php echo $is_pro_feature ? 'true' : 'false'; ?>"
                       <?php checked($is_enabled); ?>
                       <?php disabled($is_disabled); ?>>
-                    <span class="tscraft-slider"></span>
+                    <span class="sitecraft-slider"></span>
                   </label>
                 <?php endif; ?>
               </div>
@@ -341,5 +341,5 @@ $is_pro = \TSCraft\tscraft_is_pro_active();
   </div>
 
   <!-- Nonce for AJAX -->
-  <?php wp_nonce_field('tscraft_save_advanced_settings', 'tscraft_advanced_nonce'); ?>
+  <?php wp_nonce_field('sitecraft_save_advanced_settings', 'sitecraft_advanced_nonce'); ?>
 </div>

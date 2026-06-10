@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace TSCraft\Admin;
+namespace SiteCraft\Admin;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -30,7 +30,7 @@ class Admin {
    *
    * @var string
    */
-  private $template_path = TSCRAFT_ADMIN_PATH . 'views/';
+  private $template_path = SITECRAFT_ADMIN_PATH . 'views/';
 
   /**
    * Get instance.
@@ -55,14 +55,17 @@ class Admin {
    * Initialize hooks.
    */
   private function init_hooks() {
-    add_action('admin_menu', [$this, 'tscraft_register_admin_pages']);
-    add_filter('plugin_action_links_' . TSCRAFT_BASENAME, [$this, 'add_action_links']);
+    add_action('admin_menu', [$this, 'sitecraft_register_admin_pages']);
+    add_filter('plugin_action_links_' . SITECRAFT_BASENAME, [$this, 'add_action_links']);
+
+    // Add modern header to Theme Builder page
+    add_action('admin_head', [$this, 'add_theme_builder_header']);
   }
 
   /**
    * Add admin menu pages.
    */
-  public function tscraft_register_admin_pages() {
+  public function sitecraft_register_admin_pages() {
 
     // Main menu page.
     add_menu_page(
@@ -72,7 +75,7 @@ class Admin {
       'sitecraft',
       [$this, 'render_dashboard'],
       $this->get_menu_icon(),
-      80
+      4
     );
 
     $sub_menus = [];
@@ -89,8 +92,8 @@ class Admin {
 
 
     // ========== DYNAMIC SUBMENUS FROM FLAT ADVANCED SETTINGS ==========
-    $config = \TSCraft\tscraft_get_config();
-    $settings = \TSCraft\tscraft_get_settings();
+    $config = \SiteCraft\sitecraft_get_config();
+    $settings = \SiteCraft\sitecraft_get_settings();
     $advanced_settings = $settings['advanced_settings'] ?? [];
 
     if (!empty($config['advanced']['elements'])) {
@@ -107,7 +110,7 @@ class Admin {
             // 2. Setting is enabled
             // 3. Not a pro feature OR pro is active
             if ($has_submenu && $is_enabled) {
-              if ($is_pro && !\TSCraft\tscraft_is_pro_active()) {
+              if ($is_pro && !\SiteCraft\sitecraft_is_pro_active()) {
                 continue; // Skip pro submenus if pro not active
               }
 
@@ -126,7 +129,7 @@ class Admin {
       }
     }
 
-    $sub_menus = apply_filters('tscraft_admin_sub_menus', $sub_menus);
+    $sub_menus = apply_filters('sitecraft_admin_sub_menus', $sub_menus);
 
     foreach ($sub_menus as $sub_menu) {
       add_submenu_page(...$sub_menu);
@@ -139,7 +142,7 @@ class Admin {
    * @return string
    */
   private function get_menu_icon() {
-    return TSCRAFT_ASSETS_URL . 'images/admin/dashboard-icon.svg';
+    return SITECRAFT_ASSETS_URL . 'images/admin/dashboard-icon.svg';
   }
 
 
@@ -163,6 +166,58 @@ class Admin {
   public function render_custom_fonts() {
     require_once $this->template_path . 'custom-fonts.php';
   }
+
+
+  /**
+   * Theme Builder custom header
+   */
+  public function add_theme_builder_header() {
+    // Only add header on the sc_theme_builder post type edit page
+    $screen = get_current_screen();
+    if (! $screen || $screen->post_type !== 'sc_theme_builder' || $screen->base !== 'edit') {
+      return;
+    } ?>
+    <script>
+      jQuery(document).ready(function($) {
+        // Find the wrap div and add our header
+        var $wrap = $('.wrap');
+        if ($wrap.length) {
+          // Remove the default h1 title
+          $wrap.find('h1.wp-heading-inline').hide();
+
+          // Add our modern header
+          var headerHtml = `
+            <div class="sitecraft_header" style="margin: -10px -20px 15px -22px;">
+              <div class="sitecraft_header_inner">
+                <div class="sitecraft_header_logo">
+                  <div class="logo_img">
+                    <img src="<?php echo esc_url(SITECRAFT_ASSETS_URL . 'images/admin/admin-logo.svg'); ?>" alt="SiteCraft">
+                  </div>
+                  <h1 class="title"><?php esc_html_e('Theme Builder', 'sitecraft'); ?></h1>
+                </div>
+
+                <div class="sc_header_right">
+                  <a href="<?php echo esc_url(admin_url('post-new.php?post_type=sc_theme_builder')); ?>" class="sc-btn sc-btn-primary sc-builder-action">
+                    <i class="dashicons dashicons-plus"></i>
+                    <?php esc_html_e('Add New Layout', 'houzez'); ?>
+                  </a>
+                </div>
+              </div>
+            </div>`;
+
+          // Insert the header at the beginning of the wrap
+          $wrap.prepend(headerHtml);
+        }
+      });
+    </script>
+
+    <style>
+      .post-type-sc_theme_builder .page-title-action,
+      #screen-options-link-wrap {
+        display: none !important;
+      }
+    </style>
+<?php }
 
 
   /**

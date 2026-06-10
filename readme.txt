@@ -4,10 +4,10 @@ Author URI: https://themeshala.com/
 Plugin URI: https://wordpress.org/plugins/sitecraft/
 Tags: elementor, elementor addons, elementor widgets, page builder, gsap
 Requires at least: 6.0
-Tested up to: 6.9
-Elementor tested up to: 4.0
+Tested up to: 7.0
+Elementor tested up to: 4.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,6 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 - Compatible with major WordPress plugins
 
 🛣️ **Roadmap (Coming Soon):**
-- ✅ **Theme Builder** (Header, Footer, Archive, Single)
 - ✅ **GSAP Animations** for smooth scroll and reveals
 - ✅ **Template Library** with ready-to-use designs
 - ✅ **Custom Post Type Builder** for advanced users
@@ -78,8 +77,25 @@ SiteCraft offers a comprehensive collection of Elementor widgets:
 - **[Site Logo](https://sitecraft.themeshala.com/docs/site-logo/)** – Display your brand identity
 - **[Nav Menu](https://sitecraft.themeshala.com/docs/nav-menu/)** – Custom navigation menus
 
+### 🧩 Dynamic Widgets (Theme Builder)
+
+- **[Posts](https://sitecraft.themeshala.com/docs/posts/)** – Display dynamic posts
+- **[Post Title](https://sitecraft.themeshala.com/docs/post-title/)** – Display dynamic post titles
+- **[Post Excerpt](https://sitecraft.themeshala.com/docs/post-excerpt/)** – Show post summaries dynamically
+- **[Post Content](https://sitecraft.themeshala.com/docs/post-content/)** – Render full post content
+- **[Post Featured Image](https://sitecraft.themeshala.com/docs/post-featured-image/)** – Display featured images dynamically
+- **[Post Comments](https://sitecraft.themeshala.com/docs/post-comments/)** – Built-in comments and reply support
+- **[Post Meta](https://sitecraft.themeshala.com/docs/post-meta/)** – Author, date, categories, and metadata
+- **[Post Pagination](https://sitecraft.themeshala.com/docs/post-pagination/)** – Previous and next post navigation
+- **[Social Share](https://sitecraft.themeshala.com/docs/social-share/)** – Share current posts easily
+- **[Archive Title](https://sitecraft.themeshala.com/docs/archive-title/)** – Dynamic archive titles
+- **[Search Form](https://sitecraft.themeshala.com/docs/search-form/)** – Add search anywhere
+- **[Search Query](https://sitecraft.themeshala.com/docs/search-query/)** – Current search term display
+- **[Search No Result](https://sitecraft.themeshala.com/docs/search-no-result/)** – Custom no-results templates
+
 ### 🔧 Extensions
 
+- **[Custom CSS](https://sitecraft.themeshala.com/docs/custom-css/)** – Add custom CSS within Elementor for precise design control
 - **[Wrapper Link](https://sitecraft.themeshala.com/docs/wrapper-link/)** – Transform entire sections into clickable links
 - **[Scroll To Top](https://sitecraft.themeshala.com/docs/scroll-to-top/)** – Elegant, customizable back-to-top button with progress indicator
 
@@ -133,9 +149,27 @@ Yes! SiteCraft Pro is coming with advanced features:
 4. **Widget Elements** – Collection of exclusive custom widgets.
 
 == Development ==
-Unminified source files for JavaScript and CSS are included in the /assets/src/ directory.
+
+The plugin includes unminified source files for all custom JavaScript and stylesheets.
+
+Source files:
+- /assets/src/js/
+- /assets/src/scss/
+
+Production assets:
+- /assets/js/
+- /assets/css/
+
+Production assets are generated from the source files during the build process.
 
 == Changelog ==
+
+= 1.0.3 - 10/6/2026 =
+* Fixed: Archive Title Style
+* Fixed: Post Meta
+* Fixed: Post Navigation
+* Fixed: Debug Log
+* Fixed: Minor CSS Issues
 
 = 1.0.2 - 10/5/2026 =
 * Added: Theme Builder with support for Header, Footer, Archive, 404, Search, Single, and Block (shortcode) templates
@@ -157,7 +191,7 @@ Unminified source files for JavaScript and CSS are included in the /assets/src/ 
 * Added: Custom CSS extension
 * Fixed: Widgets category sorting
 
-= 1.0.0 (April 2026) =
+= 1.0.0 - 1/5/2026 =
 * **Initial Release**
 * 15+ modern Elementor widgets
 * 2 powerful extensions (Wrapper Link, Scroll to Top)

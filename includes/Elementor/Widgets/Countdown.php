@@ -1,6 +1,6 @@
 <?php
 
-namespace TSCraft\Elementor\Widgets;
+namespace SiteCraft\Elementor\Widgets;
 
 /**
  * Countdown Elementor Widget
@@ -15,7 +15,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
-use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -34,12 +34,12 @@ class Countdown extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tscraft-frontend', 'sc-countdown'];
+    return ['sitecraft-frontend', 'sc-countdown'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tscraft-frontend', 'sc-countdown'];
+    return ['sitecraft-frontend', 'sc-countdown'];
   }
 
   protected function is_dynamic_content(): bool {

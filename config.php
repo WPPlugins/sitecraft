@@ -6,10 +6,10 @@
  * @package SiteCraft
  */
 
-namespace TSCraft;
+namespace SiteCraft;
 
 // Exit if accessed directly.
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
   exit;
 }
 
@@ -18,52 +18,52 @@ if (! defined('ABSPATH')) {
  *
  * @return array
  */
-function tscraft_get_config() {
+function sitecraft_get_config() {
   return [
-    'widgets'      => [
+    'widgets'    => [
       'is_active' => true,
       'label'     => 'Widgets',
       'elements'  => [
         'general-widgets'  => [
-          'title'       => 'General Widgets',
+          'title'       => 'General',
           'is_active'   => true,
           'description' => 'Essential widgets for everyday use',
           'icon'        => '',
           'order'       => 1,
           'elements'    => [
-            'heading'       => [
+            'heading'            => [
               'label'         => 'Heading',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
               'version_added' => '1.0.0',
               'dependencies'  => [],
               'icon'          => 'sc-icon sci-heading',
-              'demo_url'      => '#',
-              'doc_url'       => '/heading/',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('heading/'),
               'youtube_url'   => '',
               'keywords'      => ['heading', 'title', 'text', 'headline', 'section title', 'elementor heading', 'sc', 'sitecraft'],
               'description'   => 'Add customizable headings and titles with full typography, color, and alignment control.',
             ],
-            'paragraph'       => [
+            'paragraph'          => [
               'label'         => 'Paragraph',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
               'version_added' => '1.0.0',
               'dependencies'  => [],
               'icon'          => 'sc-icon sci-paragraph',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('paragraph/'),
               'youtube_url'   => '',
               'keywords'      => ['paragraph', 'text', 'content', 'body text', 'description', 'elementor paragraph', 'sc', 'sitecraft'],
               'description'   => 'Add clean, readable paragraph text with full control over typography, spacing, and color.',
             ],
-            'button'        => [
+            'button'             => [
               'label'         => 'Button',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -71,14 +71,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['button', 'cta', 'link', 'action', 'call to action', 'elementor button', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-button',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('button/'),
               'youtube_url'   => '',
               'description'   => 'Create customizable buttons with text, links, icons, and styling options for clear call-to-actions.',
             ],
-            'image-gallery'        => [
+            'image-gallery'      => [
               'label'         => 'Image Gallery',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -86,14 +86,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['gallery', 'images', 'photo gallery', 'image grid', 'media', 'elementor gallery', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-image-gallery',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('image-gallery/'),
               'youtube_url'   => '',
               'description'   => 'Display images in a responsive gallery layout with flexible spacing, styling, and layout controls.',
             ],
-            'team'        => [
+            'team'               => [
               'label'         => 'Team',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -101,14 +101,29 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['team', 'members', 'staff', 'profiles', 'people', 'elementor team', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-team',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('team/'),
               'youtube_url'   => '',
               'description'   => 'Showcase team members with photos, names, roles, and social links in a clean, professional layout.',
             ],
-            'contact-form-7'        => [
+            'video-popup'        => [
+              'label'         => 'Video Popup',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.0',
+              'dependencies'  => [],
+              'keywords'      => ['video', 'popup', 'video popup', 'lightbox', 'youtube', 'vimeo', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-video-popup',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('video-popup/'),
+              'youtube_url'   => '',
+              'description'   => 'Open videos in a stylish popup lightbox from YouTube, Vimeo, or self-hosted sources.',
+            ],
+            'contact-form-7'     => [
               'label'         => 'Contact Form 7',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -116,14 +131,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['contact form 7', 'cf7', 'contact form', 'form', 'email form', 'elementor cf7', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-form',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('contact-form-7/'),
               'youtube_url'   => '',
               'description'   => 'Easily display and style Contact Form 7 forms with full design and layout control.',
             ],
-            'social-icons'        => [
+            'social-icons'       => [
               'label'         => 'Social Icons',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -131,14 +146,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['social icons', 'social media', 'icons', 'social links', 'networks', 'elementor social', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-social-icons',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('social-icons/'),
               'youtube_url'   => '',
               'description'   => 'Add social media icons with customizable styles, colors, layouts, and link options.',
             ],
-            'testimonials-grid'        => [
+            'testimonials-grid'  => [
               'label'         => 'Testimonials Grid',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -146,14 +161,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['testimonials', 'reviews', 'feedback', 'testimonials grid', 'client reviews', 'elementor testimonials', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-testimonial',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('testimonials-grid/'),
               'youtube_url'   => '',
               'description'   => 'Display customer testimonials in a responsive grid layout with flexible styling options.',
             ],
-            'advanced-accordion'        => [
+            'advanced-accordion' => [
               'label'         => 'Advanced Accordion',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -161,14 +176,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['accordion', 'toggle', 'faq', 'collapsible', 'expandable', 'elementor accordion', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-accordion',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('advanced-accordion/'),
               'youtube_url'   => '',
               'description'   => 'Create collapsible sections to organize content like FAQs, features, or step-by-step guides.',
             ],
-            'icon-box'        => [
+            'icon-box'           => [
               'label'         => 'Icon Box',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -176,21 +191,21 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['icon box', 'icon', 'box', 'feature box', 'icon box', 'highlight', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-custom-icons',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('icon-box/'),
               'youtube_url'   => '',
               'description'   => 'Create informative boxes with icons, titles, and descriptions to highlight features or services.',
             ],
           ],
         ],
         'creative-widgets' => [
-          'title'       => 'Creative Widgets',
+          'title'       => 'Creative',
           'is_active'   => true,
           'description' => 'Advanced creative widgets for unique designs',
           'icon'        => '',
           'order'       => 2,
           'elements'    => [
-            'counter'       => [
+            'counter'   => [
               'label'         => 'Counter',
               'is_active'     => true,
               'is_pro'        => false,
@@ -200,12 +215,12 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['counter', 'count', 'number', 'stats', 'counter widget', 'animated number', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-counter',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('counter/'),
               'youtube_url'   => '',
               'description'   => 'Show animated counters for statistics, milestones, or achievements with customizable styling and speed.',
             ],
-            'countdown'       => [
+            'countdown' => [
               'label'         => 'Countdown',
               'is_active'     => true,
               'is_pro'        => false,
@@ -213,17 +228,17 @@ function tscraft_get_config() {
               'is_new'        => false,
               'version_added' => '1.0.0',
               'dependencies'  => [],
-              'keywords'    => ['countdown', 'timer', 'count down', 'sale timer', 'event timer', 'deadline', 'sc', 'sitecraft'],
+              'keywords'      => ['countdown', 'timer', 'count down', 'sale timer', 'event timer', 'deadline', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-countdown',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('countdown/'),
               'youtube_url'   => '',
               'description'   => 'Display a countdown timer for events, launches, sales, or deadlines with customizable styles and formats.',
             ],
           ],
         ],
         'hf-elements'      => [
-          'title'       => 'Header & Footer Widgets',
+          'title'       => 'Header & Footer',
           'is_active'   => true,
           'description' => '',
           'icon'        => '',
@@ -231,7 +246,7 @@ function tscraft_get_config() {
           'elements'    => [
             'site-logo' => [
               'label'         => 'Site Logo',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -239,14 +254,14 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['site logo', 'logo', 'brand', 'header logo', 'site identity', 'elementor logo', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-site-logo',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('site-logo/'),
               'youtube_url'   => '',
               'description'   => 'Display your site logo with sizing, alignment, and styling options for header and branding areas.',
             ],
-            'nav-menu'       => [
+            'nav-menu'  => [
               'label'         => 'Nav Menu',
-              'is_active'     => false,
+              'is_active'     => true,
               'is_pro'        => false,
               'is_upcoming'   => false,
               'is_new'        => false,
@@ -254,16 +269,220 @@ function tscraft_get_config() {
               'dependencies'  => [],
               'keywords'      => ['nav menu', 'navigation', 'menu', 'header menu', 'site menu', 'elementor menu', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-nav-menu',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('nav-menu/'),
               'youtube_url'   => '',
               'description'   => 'Add a responsive navigation menu with dropdowns, alignment, and styling options for your site header.',
             ],
           ],
         ],
+        'dynamic-widgets'  => [
+          'title'       => 'Dynamic',
+          'is_active'   => true,
+          'description' => '',
+          'icon'        => '',
+          'order'       => 4,
+          'elements'    => [
+            'posts'               => [
+              'label'         => 'Posts',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post grid', 'blog grid', 'posts', 'articles', 'post listing', 'elementor post grid', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-grid',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('posts/'),
+              'youtube_url'   => '',
+              'description'   => 'Display blog posts in a responsive grid with customizable layout, style, and query options.',
+            ],
+            'archive-title'       => [
+              'label'         => 'Archive Title',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['archive title', 'archive heading', 'category title', 'tag title', 'taxonomy title', 'archive page title', 'post archive', 'blog archive', 'elementor archive title', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-archive-title',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('archive-title/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the title of archive pages such as categories, tags, or custom taxonomies.',
+            ],
+            'post-title'          => [
+              'label'         => 'Post Title',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post title', 'title', 'heading', 'post heading', 'article title', 'blog title', 'entry title', 'dynamic title', 'page title', 'elementor title', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-title',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-title/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the current post or page title dynamically with styling, alignment, and typography options for single post, page, and archive templates.',
+            ],
+            'post-excerpt'        => [
+              'label'         => 'Post Excerpt',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post excerpt', 'excerpt', 'summary', 'post summary', 'article excerpt', 'blog excerpt', 'entry excerpt', 'short content', 'preview text', 'elementor excerpt', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-excerpt',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-excerpt/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the current post excerpt dynamically with styling, alignment, and typography options for blog posts, archive cards, and single post templates.',
+            ],
+            'post-content'        => [
+              'label'         => 'Post Content',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post content', 'content', 'post body', 'article content', 'blog content', 'entry content', 'page content', 'dynamic content', 'single post content', 'elementor content', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-content',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-content/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the main content of the current post or page dynamically with full styling and layout options for single post, page, and template designs.',
+            ],
+            'post-featured-image' => [
+              'label'         => 'Post Featured Image',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post featured image', 'featured image', 'post image', 'thumbnail', 'featured media', 'post thumbnail', 'article image', 'blog image', 'cover image', 'elementor featured image', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-featured-image',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-featured-image/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the current post featured image dynamically with sizing, alignment, and styling options for single posts, pages, and archive templates.',
+            ],
+            'post-comments'       => [
+              'label'         => 'Post Comments',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post comments', 'comments', 'comment form', 'post discussion', 'user comments', 'blog comments', 'article comments', 'comment section', 'discussion area', 'elementor comments', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-comments',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-comments/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the post comments section with comment list, reply form, and styling options for single post and page templates.',
+            ],
+            'post-meta'           => [
+              'label'         => 'Post Meta',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post meta info', 'post meta', 'meta info', 'post details', 'author date category', 'post metadata', 'entry meta', 'blog meta', 'article info', 'elementor meta', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-meta',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-meta/'),
+              'youtube_url'   => '',
+              'description'   => 'Display post meta information such as author, date, categories, tags, and comments with flexible styling and layout options.',
+            ],
+            'post-pagination'     => [
+              'label'         => 'Post Pagination',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['post pagination', 'pagination', 'next previous post', 'post navigation', 'single post navigation', 'previous next', 'article pagination', 'blog navigation', 'entry navigation', 'elementor pagination', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-post-pagination',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('post-pagination/'),
+              'youtube_url'   => '',
+              'description'   => 'Display previous and next post navigation with customizable labels, layout, and styling options for single post templates.',
+            ],
+            'social-share'        => [
+              'label'         => 'Social Share',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['social share', 'share buttons', 'social icons', 'share post', 'social media share', 'facebook twitter linkedin', 'share links', 'post share', 'elementor share', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-social-share',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('social-share/'),
+              'youtube_url'   => '',
+              'description'   => 'Display social share buttons for posts and pages.',
+            ],
+            'search-form'         => [
+              'label'         => 'Search Form',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['search', 'simple search', 'search bar', 'site search', 'search form', 'elementor search', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-search-form',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('search-form/'),
+              'youtube_url'   => '',
+              'description'   => 'Add a simple search bar for visitors to search site content with customizable styling and layout.',
+            ],
+            'search-query'        => [
+              'label'         => 'Search Query',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['search query', 'search term', 'searched keyword', 'query text', 'user search', 'search results', 'searched phrase', 'elementor search query', 'search input text', 'search keywords', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-search-query',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('search-query/'),
+              'youtube_url'   => '',
+              'description'   => 'Display the user’s search query dynamically on search results pages.',
+            ],
+            'search-no-result'    => [
+              'label'         => 'Search No Result',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['search no result', 'no results', 'empty search', 'search not found', 'no matches', 'search fallback', 'search empty message', 'elementor no result', 'search page message', 'search feedback', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-search-no-result',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('search-no-result/'),
+              'youtube_url'   => '',
+              'description'   => 'Display a message or layout when no search results are found.',
+            ],
+          ],
+        ],
       ],
     ],
-    'extensions'   => [
+    'extensions' => [
       'is_active' => true,
       'label'     => 'Extensions',
       'elements'  => [
@@ -274,7 +493,23 @@ function tscraft_get_config() {
           'icon'        => '',
           'order'       => 1,
           'elements'    => [
-            'wrapper-link'     => [
+            'custom-css'   => [
+              'label'         => 'Custom CSS',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => false,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['custom css', 'css', 'custom styling', 'advanced styling', 'style override', 'design customization', 'frontend css', 'custom code', 'sc', 'sitecraft'],
+              'icon'          => 'sc-icon sci-custom-css',
+              'type'          => 'elementor-extension',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('custom-css/'),
+              'youtube_url'   => '',
+              'description'   => 'Add custom CSS to fine-tune styles, override defaults, and apply advanced design customizations without editing theme files.',
+            ],
+            'wrapper-link' => [
               'label'         => 'Wrapper Link',
               'is_active'     => true,
               'is_pro'        => false,
@@ -285,8 +520,8 @@ function tscraft_get_config() {
               'keywords'      => ['wrapper link', 'link wrapper', 'clickable container', 'wrap with link', 'anchor wrapper', 'full box link', 'container link', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-link',
               'type'          => 'elementor-extension',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('wrapper-link/'),
               'youtube_url'   => '',
               'description'   => 'Wrap any widget or section with a link to make the entire area clickable without changing its structure or design.',
             ],
@@ -310,10 +545,41 @@ function tscraft_get_config() {
               'keywords'      => ['scroll to top', 'back to top', 'page scroll', 'smooth scroll', 'scroll button', 'go to top', 'page navigation', 'sc', 'sitecraft'],
               'icon'          => 'sc-icon sci-scroll-to-top',
               'type'          => 'site-settings',
-              'demo_url'      => '#',
-              'doc_url'       => '#',
+              'demo_url'      => '',
+              'doc_url'       => sc_get_doc_url('scroll-to-top/'),
               'youtube_url'   => '',
               'description'   => 'Add a customizable scroll-to-top button that helps users quickly return to the top of the page with smooth scrolling and flexible styling options.',
+            ],
+          ],
+        ],
+      ],
+    ],
+    'advanced'   => [
+      'is_active' => true,
+      'label'     => 'Advanced',
+      'elements'  => [
+        'content-types' => [
+          'title'       => 'Content Types',
+          'is_active'   => true,
+          'description' => '',
+          'icon'        => '',
+          'order'       => 1,
+          'elements'    => [
+            'enable_theme_builder' => [
+              'label'         => 'Theme Builder',
+              'is_active'     => true,
+              'is_pro'        => false,
+              'is_upcoming'   => false,
+              'is_new'        => true,
+              'version_added' => '1.0.1',
+              'dependencies'  => [],
+              'keywords'      => ['cpt', 'custom post type', 'builder', 'content type'],
+              'icon'          => 'sc-icon sci-theme-builder',
+              'type'          => 'advanced-setting',
+              'has_submenu'   => false,
+              'demo_url'      => '',
+              'doc_url'       => '',
+              'description'   => 'Build custom headers, footers, archive, single and custom block with Elementor.',
             ],
           ],
         ],
@@ -323,22 +589,31 @@ function tscraft_get_config() {
 }
 
 /**
+ * Get doc url.
+ *
+ * @return array
+ */
+function sc_get_doc_url($slug) {
+  return trailingslashit(SITECRAFT_DOCS_BASE_URL) . trailingslashit($slug);
+}
+
+/**
  * Get all widgets.
  *
  * @return array
  */
-function tscraft_get_widgets() {
-  $config  = tscraft_get_config();
+function sitecraft_get_widgets() {
+  $config  = sitecraft_get_config();
   $widgets = [];
 
-  if (! empty($config['widgets']['elements'])) {
+  if (!empty($config['widgets']['elements'])) {
     foreach ($config['widgets']['elements'] as $category_key => $category) {
-      if (! empty($category['elements'])) {
+      if (!empty($category['elements'])) {
         foreach ($category['elements'] as $widget_key => $widget) {
           $widgets[$widget_key] = array_merge(
             $widget,
             [
-              'category'     => $category_key,
+              'category'       => $category_key,
               'category_title' => $category['title'],
             ]
           );
@@ -355,11 +630,11 @@ function tscraft_get_widgets() {
  *
  * @return array
  */
-function tscraft_get_pro_widgets() {
-  $config  = tscraft_get_config();
+function sitecraft_get_pro_widgets() {
+  $config  = sitecraft_get_config();
   $widgets = [];
 
-  if (! empty($config['widgets']['elements'])) {
+  if (!empty($config['widgets']['elements'])) {
     foreach ($config['widgets']['elements'] as $category_key => $category) {
 
       if (empty($category['elements'])) {
@@ -376,8 +651,8 @@ function tscraft_get_pro_widgets() {
         $widgets[$widget_key] = array_merge(
           $widget,
           [
-            'category'        => $category_key,
-            'category_title'  => $category['title'] ?? '',
+            'category'       => $category_key,
+            'category_title' => $category['title'] ?? '',
           ]
         );
       }
@@ -392,13 +667,13 @@ function tscraft_get_pro_widgets() {
  *
  * @return array
  */
-function tscraft_get_extensions() {
-  $config     = tscraft_get_config();
+function sitecraft_get_extensions() {
+  $config     = sitecraft_get_config();
   $extensions = [];
 
-  if (! empty($config['extensions']['elements'])) {
+  if (!empty($config['extensions']['elements'])) {
     foreach ($config['extensions']['elements'] as $category_key => $category) {
-      if (! empty($category['elements'])) {
+      if (!empty($category['elements'])) {
         foreach ($category['elements'] as $extension_key => $extension) {
           $extensions[$extension_key] = array_merge(
             $extension,
@@ -420,13 +695,13 @@ function tscraft_get_extensions() {
  *
  * @return array
  */
-function tscraft_get_integrations() {
-  $config       = tscraft_get_config();
+function sitecraft_get_integrations() {
+  $config       = sitecraft_get_config();
   $integrations = [];
 
-  if (! empty($config['integrations']['elements'])) {
+  if (!empty($config['integrations']['elements'])) {
     foreach ($config['integrations']['elements'] as $category_key => $category) {
-      if (! empty($category['elements'])) {
+      if (!empty($category['elements'])) {
         foreach ($category['elements'] as $integration_key => $integration) {
           $integrations[$integration_key] = array_merge(
             $integration,
@@ -448,11 +723,11 @@ function tscraft_get_integrations() {
  *
  * @return array
  */
-function tscraft_get_widget_categories() {
-  $config     = tscraft_get_config();
+function sitecraft_get_widget_categories() {
+  $config     = sitecraft_get_config();
   $categories = [];
 
-  if (! empty($config['widgets']['elements'])) {
+  if (!empty($config['widgets']['elements'])) {
     foreach ($config['widgets']['elements'] as $category_key => $category) {
       $categories[$category_key] = [
         'title'       => $category['title'],
@@ -471,17 +746,16 @@ function tscraft_get_widget_categories() {
   return $categories;
 }
 
-
 /**
  * Get extension categories.
  *
  * @return array
  */
-function tscraft_get_extension_categories() {
-  $config     = tscraft_get_config();
+function sitecraft_get_extension_categories() {
+  $config     = sitecraft_get_config();
   $categories = [];
 
-  if (! empty($config['extensions']['elements'])) {
+  if (!empty($config['extensions']['elements'])) {
     foreach ($config['extensions']['elements'] as $category_key => $category) {
       $categories[$category_key] = [
         'title'       => $category['title'],
@@ -500,14 +774,13 @@ function tscraft_get_extension_categories() {
   return $categories;
 }
 
-
 /**
  * Get all advanced settings from config (flat structure).
  *
  * @return array
  */
-function tscraft_get_advanced_settings() {
-  $config   = tscraft_get_config();
+function sitecraft_get_advanced_settings() {
+  $config   = sitecraft_get_config();
   $settings = [];
 
   if (!empty($config['advanced']['elements'])) {
@@ -534,8 +807,8 @@ function tscraft_get_advanced_settings() {
  *
  * @return bool
  */
-function tscraft_is_pro_active() {
-  return defined('TSCRAFT_PRO_VERSION');
+function sitecraft_is_pro_active() {
+  return defined('SITECRAFT_PRO_VERSION');
 }
 
 /**
@@ -543,10 +816,10 @@ function tscraft_is_pro_active() {
  *
  * @return array
  */
-function tscraft_get_settings() {
-  $config = tscraft_get_config();
+function sitecraft_get_settings() {
+  $config = sitecraft_get_config();
 
-  // Build default advanced settings 
+  // Build default advanced settings
   $advanced_defaults = [];
   if (!empty($config['advanced']['elements'])) {
     foreach ($config['advanced']['elements'] as $category) {
@@ -559,13 +832,13 @@ function tscraft_get_settings() {
   }
 
   $defaults = [
-    'enabled_widgets'     => array_keys(tscraft_get_widgets()),
-    'enabled_extensions'  => [],
+    'enabled_widgets'      => array_keys(sitecraft_get_widgets()),
+    'enabled_extensions'   => [],
     'enabled_integrations' => [],
-    'advanced_settings'   => $advanced_defaults,
+    'advanced_settings'    => $advanced_defaults,
   ];
 
-  $settings = get_option('tscraft_settings', []);
+  $settings = get_option('sitecraft_settings', []);
 
   // Ensure advanced_settings exists
   if (!isset($settings['advanced_settings'])) {
@@ -587,8 +860,8 @@ function tscraft_get_settings() {
  * @param string $widget_key Widget key.
  * @return bool
  */
-function tscraft_is_widget_enabled($widget_key) {
-  $settings = tscraft_get_settings();
+function sitecraft_is_widget_enabled($widget_key) {
+  $settings = sitecraft_get_settings();
   return in_array($widget_key, $settings['enabled_widgets'], true);
 }
 
@@ -598,8 +871,8 @@ function tscraft_is_widget_enabled($widget_key) {
  * @param string $extension_key Extension key.
  * @return bool
  */
-function tscraft_is_extension_enabled($extension_key) {
-  $settings = tscraft_get_settings();
+function sitecraft_is_extension_enabled($extension_key) {
+  $settings = sitecraft_get_settings();
   return in_array($extension_key, $settings['enabled_extensions'], true);
 }
 
@@ -609,8 +882,8 @@ function tscraft_is_extension_enabled($extension_key) {
  * @param string $integration_key Integration key.
  * @return bool
  */
-function tscraft_is_integration_enabled($integration_key) {
-  $settings = tscraft_get_settings();
+function sitecraft_is_integration_enabled($integration_key) {
+  $settings = sitecraft_get_settings();
   return in_array($integration_key, $settings['enabled_integrations'], true);
 }
 
@@ -620,8 +893,8 @@ function tscraft_is_integration_enabled($integration_key) {
  * @param string $setting_key Setting key.
  * @return bool
  */
-function tscraft_is_advanced_enabled($setting_key) {
-  $settings = tscraft_get_settings();
+function sitecraft_is_advanced_enabled($setting_key) {
+  $settings = sitecraft_get_settings();
   return !empty($settings['advanced_settings'][$setting_key]);
 }
 
@@ -631,14 +904,14 @@ function tscraft_is_advanced_enabled($setting_key) {
  * @param array $dependencies Dependencies array.
  * @return bool
  */
-function tscraft_check_dependencies($dependencies) {
+function sitecraft_check_dependencies($dependencies) {
   if (empty($dependencies)) {
     return true;
   }
 
   foreach ($dependencies as $dependency) {
     // Check if plugin is active.
-    if ('woocommerce' === $dependency && ! class_exists('WooCommerce')) {
+    if ('woocommerce' === $dependency && !class_exists('WooCommerce')) {
       return false;
     }
     // Add more dependency checks as needed.

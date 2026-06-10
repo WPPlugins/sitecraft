@@ -7,14 +7,14 @@ namespace Composer\Autoload;
 class ComposerStaticInit77403cb1a9a264d21d0698fa484f368e
 {
     public static $prefixLengthsPsr4 = array (
-        'T' =>
+        'S' =>
         array (
-            'TSCraft\\' => 8,
+            'SiteCraft\\' => 10,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'TSCraft\\' =>
+        'SiteCraft\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
         ),
@@ -22,30 +22,47 @@ class ComposerStaticInit77403cb1a9a264d21d0698fa484f368e
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'TSCraft\\Admin\\Admin' => __DIR__ . '/../..' . '/includes/Admin/Admin.php',
-        'TSCraft\\Ajax\\Ajax' => __DIR__ . '/../..' . '/includes/Ajax/Ajax.php',
-        'TSCraft\\Assets\\Assets' => __DIR__ . '/../..' . '/includes/Assets/Assets.php',
-        'TSCraft\\Core\\Plugin' => __DIR__ . '/../..' . '/includes/Core/Plugin.php',
-        'TSCraft\\Core\\Sanitizer' => __DIR__ . '/../..' . '/includes/Core/Sanitizer.php',
-        'TSCraft\\Elementor\\Elementor_Manager' => __DIR__ . '/../..' . '/includes/Elementor/Elementor_Manager.php',
-        'TSCraft\\Elementor\\Traits\\Widget_Base' => __DIR__ . '/../..' . '/includes/Elementor/Traits/Widget_Base.php',
-        'TSCraft\\Elementor\\Widgets\\Advanced_Accordion' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Advanced_Accordion.php',
-        'TSCraft\\Elementor\\Widgets\\Button' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Button.php',
-        'TSCraft\\Elementor\\Widgets\\Contact_Form_7' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Contact_Form_7.php',
-        'TSCraft\\Elementor\\Widgets\\Countdown' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Countdown.php',
-        'TSCraft\\Elementor\\Widgets\\Counter' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Counter.php',
-        'TSCraft\\Elementor\\Widgets\\Heading' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Heading.php',
-        'TSCraft\\Elementor\\Widgets\\Icon_Box' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Icon_Box.php',
-        'TSCraft\\Elementor\\Widgets\\Image_Gallery' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Image_Gallery.php',
-        'TSCraft\\Elementor\\Widgets\\Nav_Menu' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Nav_Menu.php',
-        'TSCraft\\Elementor\\Widgets\\Nav_Menu\\Sc_Menu_Walker' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Nav_Menu/Sc_Menu_Walker.php',
-        'TSCraft\\Elementor\\Widgets\\Paragraph' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Paragraph.php',
-        'TSCraft\\Elementor\\Widgets\\Site_Logo' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Site_Logo.php',
-        'TSCraft\\Elementor\\Widgets\\Social_Icons' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Social_Icons.php',
-        'TSCraft\\Elementor\\Widgets\\Team' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Team.php',
-        'TSCraft\\Elementor\\Widgets\\Testimonials_Grid' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Testimonials_Grid.php',
-        'TSCraft\\Extensions\\Sc_Scroll_To_Top' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Scroll_To_Top.php',
-        'TSCraft\\Extensions\\Sc_Wrapper_Link' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Wrapper_Link.php',
+        'SiteCraft\\Admin\\Admin' => __DIR__ . '/../..' . '/includes/Admin/Admin.php',
+        'SiteCraft\\Ajax\\Ajax' => __DIR__ . '/../..' . '/includes/Ajax/Ajax.php',
+        'SiteCraft\\Assets\\Assets' => __DIR__ . '/../..' . '/includes/Assets/Assets.php',
+        'SiteCraft\\Builder\\Theme_Builder' => __DIR__ . '/../..' . '/includes/Builder/Theme_Builder.php',
+        'SiteCraft\\Core\\Plugin' => __DIR__ . '/../..' . '/includes/Core/Plugin.php',
+        'SiteCraft\\Core\\Sanitizer' => __DIR__ . '/../..' . '/includes/Core/Sanitizer.php',
+        'SiteCraft\\Elementor\\Elementor_Manager' => __DIR__ . '/../..' . '/includes/Elementor/Elementor_Manager.php',
+        'SiteCraft\\Elementor\\Traits\\SC_Post_Query_Trait' => __DIR__ . '/../..' . '/includes/Elementor/Traits/SC_Post_Query_Trait.php',
+        'SiteCraft\\Elementor\\Traits\\Widget_Base' => __DIR__ . '/../..' . '/includes/Elementor/Traits/Widget_Base.php',
+        'SiteCraft\\Elementor\\Widgets\\Advanced_Accordion' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Advanced_Accordion.php',
+        'SiteCraft\\Elementor\\Widgets\\Archive_Title' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Archive_Title.php',
+        'SiteCraft\\Elementor\\Widgets\\Button' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Button.php',
+        'SiteCraft\\Elementor\\Widgets\\Contact_Form_7' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Contact_Form_7.php',
+        'SiteCraft\\Elementor\\Widgets\\Countdown' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Countdown.php',
+        'SiteCraft\\Elementor\\Widgets\\Counter' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Counter.php',
+        'SiteCraft\\Elementor\\Widgets\\Heading' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Heading.php',
+        'SiteCraft\\Elementor\\Widgets\\Icon_Box' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Icon_Box.php',
+        'SiteCraft\\Elementor\\Widgets\\Image_Gallery' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Image_Gallery.php',
+        'SiteCraft\\Elementor\\Widgets\\Nav_Menu' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Nav_Menu.php',
+        'SiteCraft\\Elementor\\Widgets\\Nav_Menu\\Sc_Menu_Walker' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Nav_Menu/Sc_Menu_Walker.php',
+        'SiteCraft\\Elementor\\Widgets\\Paragraph' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Paragraph.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Comments' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Comments.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Content' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Content.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Excerpt' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Excerpt.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Featured_Image' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Featured_Image.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Meta' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Meta.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Pagination' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Pagination.php',
+        'SiteCraft\\Elementor\\Widgets\\Post_Title' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Post_Title.php',
+        'SiteCraft\\Elementor\\Widgets\\Posts' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Posts.php',
+        'SiteCraft\\Elementor\\Widgets\\Search_Form' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Search_Form.php',
+        'SiteCraft\\Elementor\\Widgets\\Search_No_Result' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Search_No_Result.php',
+        'SiteCraft\\Elementor\\Widgets\\Search_Query' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Search_Query.php',
+        'SiteCraft\\Elementor\\Widgets\\Site_Logo' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Site_Logo.php',
+        'SiteCraft\\Elementor\\Widgets\\Social_Icons' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Social_Icons.php',
+        'SiteCraft\\Elementor\\Widgets\\Social_Share' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Social_Share.php',
+        'SiteCraft\\Elementor\\Widgets\\Team' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Team.php',
+        'SiteCraft\\Elementor\\Widgets\\Testimonials_Grid' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Testimonials_Grid.php',
+        'SiteCraft\\Elementor\\Widgets\\Video_Popup' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Video_Popup.php',
+        'SiteCraft\\Extensions\\Sc_Custom_Css' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Custom_Css.php',
+        'SiteCraft\\Extensions\\Sc_Scroll_To_Top' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Scroll_To_Top.php',
+        'SiteCraft\\Extensions\\Sc_Wrapper_Link' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Wrapper_Link.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

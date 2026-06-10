@@ -1,6 +1,6 @@
 <?php
 
-namespace TSCraft\Elementor\Widgets;
+namespace SiteCraft\Elementor\Widgets;
 
 /**
  * Contact Form 7 Elementor Widget
@@ -16,7 +16,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
 use Elementor\Widget_Base;
-use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -35,12 +35,12 @@ class Contact_Form_7 extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tscraft-frontend'];
+    return ['sitecraft-frontend'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tscraft-frontend', 'sc-contact-form-7'];
+    return ['sitecraft-frontend', 'sc-contact-form-7'];
   }
 
   protected function is_dynamic_content(): bool {

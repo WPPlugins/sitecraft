@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace TSCraft\Assets;
+namespace SiteCraft\Assets;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -48,41 +48,41 @@ class Assets {
    * Initialize hooks.
    */
   private function init_hooks() {
-    add_action('wp_enqueue_scripts', [$this, 'tscraft_enqueue_frontend_assets']);
-    add_action('admin_enqueue_scripts', [$this, 'tscraft_enqueue_admin_assets']);
+    add_action('wp_enqueue_scripts', [$this, 'sitecraft_enqueue_frontend_assets']);
+    add_action('admin_enqueue_scripts', [$this, 'sitecraft_enqueue_admin_assets']);
   }
 
   /**
    * Enqueue frontend assets.
    */
-  public function tscraft_enqueue_frontend_assets() {
+  public function sitecraft_enqueue_frontend_assets() {
     // Main frontend CSS.
     wp_enqueue_style(
-      'tscraft-frontend',
-      TSCRAFT_ASSETS_URL . 'css/frontend/sc-frontend.min.css',
+      'sitecraft-frontend',
+      SITECRAFT_ASSETS_URL . 'css/frontend/sc-frontend.min.css',
       [],
-      TSCRAFT_VERSION
+      SITECRAFT_VERSION
     );
 
     // Main frontend JS.
     wp_enqueue_script(
-      'tscraft-frontend',
-      TSCRAFT_ASSETS_URL . 'js/frontend/sc-frontend.min.js',
+      'sitecraft-frontend',
+      SITECRAFT_ASSETS_URL . 'js/frontend/sc-frontend.min.js',
       ['jquery'],
-      TSCRAFT_VERSION,
+      SITECRAFT_VERSION,
       true
     );
 
     // Localize script.
     wp_localize_script(
-      'tscraft-frontend',
+      'sitecraft-frontend',
       'sitecraftData',
       [
         'ajaxUrl'  => admin_url('admin-ajax.php'),
-        'nonce'    => wp_create_nonce('tscraft_nonce'),
+        'nonce'    => wp_create_nonce('sitecraft_nonce'),
         'isRTL'    => is_rtl(),
-        'settings' => \TSCraft\tscraft_get_settings(),
-        'isPro'    => \TSCraft\tscraft_is_pro_active(),
+        'settings' => \SiteCraft\sitecraft_get_settings(),
+        'isPro'    => \SiteCraft\sitecraft_is_pro_active(),
       ]
     );
 
@@ -97,84 +97,84 @@ class Assets {
    *
    * @param string $hook Current admin page hook.
    */
-  public function tscraft_enqueue_admin_assets($hook) {
+  public function sitecraft_enqueue_admin_assets($hook) {
     // Admin CSS
     wp_enqueue_style(
-      'tscraft-admin',
-      TSCRAFT_ASSETS_URL . 'css/admin/admin.min.css',
+      'sitecraft-admin',
+      SITECRAFT_ASSETS_URL . 'css/admin/admin.min.css',
       [],
-      TSCRAFT_VERSION
+      SITECRAFT_VERSION
     );
 
     // Admin icons css
     wp_enqueue_style(
-      'tscraft-admin-icons',
-      TSCRAFT_ASSETS_URL . 'css/icons/admin-icons.min.css',
+      'sitecraft-admin-icons',
+      SITECRAFT_ASSETS_URL . 'css/icons/admin-icons.min.css',
       [],
-      TSCRAFT_VERSION
+      SITECRAFT_VERSION
     );
 
     // Admin JS
     wp_enqueue_script(
-      'tscraft-admin',
-      TSCRAFT_ASSETS_URL . 'js/admin/admin.min.js',
+      'sitecraft-admin',
+      SITECRAFT_ASSETS_URL . 'js/admin/admin.min.js',
       ['jquery'],
-      TSCRAFT_VERSION,
+      SITECRAFT_VERSION,
       true
     );
 
     // Only on SiteCraft admin pages.
-    if (! $this->is_tscraft_page($hook)) {
+    if (! $this->is_sitecraft_page($hook)) {
       return;
     }
 
     // Admin CSS.
     wp_enqueue_style(
-      'tscraft-nice-select',
-      TSCRAFT_ASSETS_URL . 'css/admin/nice-select.min.css',
+      'sitecraft-nice-select',
+      SITECRAFT_ASSETS_URL . 'css/admin/nice-select.min.css',
       [],
-      TSCRAFT_VERSION
+      SITECRAFT_VERSION
     );
     wp_enqueue_style(
-      'tscraft-dashboard',
-      TSCRAFT_ASSETS_URL . 'css/admin/dashboard.min.css',
+      'sitecraft-dashboard',
+      SITECRAFT_ASSETS_URL . 'css/admin/dashboard.min.css',
       [],
-      TSCRAFT_VERSION
+      SITECRAFT_VERSION
     );
 
     // Admin JS.
     wp_enqueue_script(
-      'tscraft-nice-select',
-      TSCRAFT_ASSETS_URL . 'js/admin/nice-select.min.js',
+      'sitecraft-nice-select',
+      SITECRAFT_ASSETS_URL . 'js/admin/nice-select.min.js',
       ['jquery'],
-      TSCRAFT_VERSION,
+      SITECRAFT_VERSION,
       true
     );
     wp_enqueue_script(
-      'tscraft-dashboard',
-      TSCRAFT_ASSETS_URL . 'js/admin/dashboard.min.js',
+      'sitecraft-dashboard',
+      SITECRAFT_ASSETS_URL . 'js/admin/dashboard.min.js',
       ['jquery'],
-      TSCRAFT_VERSION,
+      SITECRAFT_VERSION,
       true
     );
 
     // Advanced settings JS - only on settings tab
     wp_enqueue_script(
-      'tscraft-advance-settings',
-      TSCRAFT_ASSETS_URL . 'js/admin/advance-settings.min.js',
-      ['jquery', 'tscraft-dashboard'],
-      TSCRAFT_VERSION,
+      'sitecraft-advance-settings',
+      SITECRAFT_ASSETS_URL . 'js/admin/advance-settings.min.js',
+      ['jquery', 'sitecraft-dashboard'],
+      SITECRAFT_VERSION,
       true
     );
 
     // Localize script.
     wp_localize_script(
-      'tscraft-dashboard',
+      'sitecraft-dashboard',
       'sitecraftAdmin',
       [
         'ajax_url'   => admin_url('admin-ajax.php'),
-        'nonce'      => wp_create_nonce('tscraft_admin_nonce'),
-        'isPro'      => \TSCraft\tscraft_is_pro_active(),
+        'nonce'      => wp_create_nonce('sitecraft_admin_nonce'),
+        'isPro'      => \SiteCraft\sitecraft_is_pro_active(),
         'i18n'         => [
           'saved'            => __('Settings saved successfully!', 'sitecraft'),
           'saving'           => __('Saving...', 'sitecraft'),
@@ -208,12 +208,12 @@ class Assets {
    * @param string $hook Current admin page hook.
    * @return bool
    */
-  private function is_tscraft_page($hook) {
-    $tscraft_pages = [
+  private function is_sitecraft_page($hook) {
+    $sitecraft_pages = [
       'toplevel_page_sitecraft',
-      'tscraft_page_tscraft-upgrade',
+      'sitecraft_page_sitecraft-upgrade',
     ];
 
-    return in_array($hook, $tscraft_pages, true);
+    return in_array($hook, $sitecraft_pages, true);
   }
 }

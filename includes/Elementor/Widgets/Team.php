@@ -1,6 +1,6 @@
 <?php
 
-namespace TSCraft\Elementor\Widgets;
+namespace SiteCraft\Elementor\Widgets;
 
 /**
  * Team Elementor Widget
@@ -18,7 +18,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use Elementor\Utils;
 use Elementor\Widget_Base;
-use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -37,12 +37,12 @@ class Team extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tscraft-frontend', 'sc-team'];
+    return ['sitecraft-frontend', 'sc-team'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tscraft-frontend'];
+    return ['sitecraft-frontend'];
   }
 
   protected function is_dynamic_content(): bool {

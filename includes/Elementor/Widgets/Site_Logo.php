@@ -1,6 +1,6 @@
 <?php
 
-namespace TSCraft\Elementor\Widgets;
+namespace SiteCraft\Elementor\Widgets;
 
 /**
  * Site Logo Elementor Widget
@@ -20,7 +20,7 @@ use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Utils;
 use Elementor\Widget_Base;
-use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -39,17 +39,17 @@ class Site_Logo extends Widget_Base {
 
   // Widget categories
   public function get_categories() {
-    return ['tscraft-hf'];
+    return ['sitecraft-hf'];
   }
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tscraft-frontend'];
+    return ['sitecraft-frontend'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tscraft-frontend'];
+    return ['sitecraft-frontend'];
   }
 
   protected function is_dynamic_content(): bool {
@@ -220,6 +220,7 @@ class Site_Logo extends Widget_Base {
             'icon'  => 'eicon-text-align-right',
           ],
         ],
+        'default' => 'left',
         'selectors' => [
           '{{WRAPPER}}' => 'text-align: {{VALUE}};',
         ],

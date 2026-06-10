@@ -4,7 +4,7 @@
  * Plugin Name: SiteCraft
  * Plugin URI:https://themeshala.com/sitecraft/
  * Description: Elementor Addons with Widgets & Extensions
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: ThemeShala
  * Author URI: https://themeshala.com
  * Text Domain: sitecraft
@@ -13,9 +13,9 @@
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * 
- * Tested up to: 6.9
- * Elementor tested up to: 4.0
- * Elementor Pro tested up to: 4.0
+ * Tested up to: 7.0
+ * Elementor tested up to: 4.1
+ * Elementor Pro tested up to: 4.1
  * 
  * @package SiteCraft
  */
@@ -28,17 +28,17 @@ if (! defined('ABSPATH')) {
 /**
  * Minimum requirements check.
  */
-function tscraft_check_requirements() {
+function sitecraft_check_requirements() {
   $min_php = '7.4';
-  $min_wp  = '5.8';
+  $min_wp  = '6.0';
 
   if (version_compare(PHP_VERSION, $min_php, '<')) {
-    add_action('admin_notices', 'tscraft_min_php_notice');
+    add_action('admin_notices', 'sitecraft_min_php_notice');
     return false;
   }
 
   if (version_compare(get_bloginfo('version'), $min_wp, '<')) {
-    add_action('admin_notices', 'tscraft_min_wp_notice');
+    add_action('admin_notices', 'sitecraft_min_wp_notice');
     return false;
   }
 
@@ -48,7 +48,7 @@ function tscraft_check_requirements() {
 /**
  * Minimum PHP version notice.
  */
-function tscraft_min_php_notice() {
+function sitecraft_min_php_notice() {
   $message = sprintf(
     /* translators: 1: Plugin name 2: Required PHP version 3: Current PHP version */
     esc_html__('%1$s requires PHP version %2$s or higher. You are running version %3$s. Please upgrade PHP.', 'sitecraft'),
@@ -62,51 +62,58 @@ function tscraft_min_php_notice() {
 /**
  * Minimum WordPress version notice.
  */
-function tscraft_min_wp_notice() {
+function sitecraft_min_wp_notice() {
   $message = sprintf(
     /* translators: 1: Plugin name 2: Required WordPress version 3: Current WordPress version */
     esc_html__('%1$s requires WordPress version %2$s or higher. You are running version %3$s. Please upgrade WordPress.', 'sitecraft'),
     '<strong>SiteCraft</strong>',
-    '5.8',
+    '6.0',
     get_bloginfo('version')
   );
   printf('<div class="notice notice-error is-dismissible"><p>%s</p></div>', wp_kses_post($message));
 }
 
 // Check requirements before loading.
-if (! tscraft_check_requirements()) {
+if (! sitecraft_check_requirements()) {
   return;
 }
 
 /**
  * Define plugin constants.
  */
-define('TSCRAFT_VERSION', '1.0.2');
-define('TSCRAFT_FILE', __FILE__);
-define('TSCRAFT_PATH', plugin_dir_path(TSCRAFT_FILE));
-define('TSCRAFT_URL', plugin_dir_url(TSCRAFT_FILE));
-define('TSCRAFT_BASENAME', plugin_basename(TSCRAFT_FILE));
-define('TSCRAFT_ASSETS_URL', TSCRAFT_URL . 'assets/');
-define('TSCRAFT_LIB_URL', TSCRAFT_URL . 'assets/lib/');
-define('TSCRAFT_ADMIN_PATH', TSCRAFT_PATH . 'includes/Admin/');
-define('TSCRAFT_ELEMENTOR_PATH', TSCRAFT_PATH . 'includes/Elementor/');
+define('SITECRAFT_FILE', __FILE__);
+define('SITECRAFT_PATH', plugin_dir_path(SITECRAFT_FILE));
+define('SITECRAFT_URL', plugin_dir_url(SITECRAFT_FILE));
+define('SITECRAFT_BASENAME', plugin_basename(SITECRAFT_FILE));
+define('SITECRAFT_ASSETS_URL', SITECRAFT_URL . 'assets/');
+define('SITECRAFT_LIB_URL', SITECRAFT_URL . 'assets/lib/');
+define('SITECRAFT_ADMIN_PATH', SITECRAFT_PATH . 'includes/Admin/');
+define('SITECRAFT_ELEMENTOR_PATH', SITECRAFT_PATH . 'includes/Elementor/');
+define('SITECRAFT_DOCS_BASE_URL', 'https://sitecraft.themeshala.com/docs/');
+
+// Version with debug support.
+if (file_exists(plugin_dir_path(__FILE__) . '.dev')) {
+  define('SITECRAFT_VERSION', '1.0.3-' . time());
+} else {
+  define('SITECRAFT_VERSION', '1.0.3');
+}
 
 /**
  * Load Composer autoloader.
  */
-$autoloader = TSCRAFT_PATH . 'vendor/autoload.php';
+$autoloader = SITECRAFT_PATH . 'vendor/autoload.php';
 
 if (file_exists($autoloader)) {
   require_once $autoloader;
 } else {
-  add_action('admin_notices', 'tscraft_missing_autoloader_notice');
+  add_action('admin_notices', 'sitecraft_missing_autoloader_notice');
   return;
 }
 
 /**
  * Load plugin configuration.
  */
-$config_file = TSCRAFT_PATH . 'config.php';
+$config_file = SITECRAFT_PATH . 'config.php';
 
 if (file_exists($config_file)) {
   require_once $config_file;
@@ -115,16 +122,16 @@ if (file_exists($config_file)) {
 /**
  * Initialize plugin.
  */
-if (class_exists('TSCraft\Core\Plugin')) {
-  TSCraft\Core\Plugin::instance();
+if (class_exists('SiteCraft\Core\Plugin')) {
+  SiteCraft\Core\Plugin::instance();
 } else {
-  add_action('admin_notices', 'tscraft_missing_plugin_class_notice');
+  add_action('admin_notices', 'sitecraft_missing_plugin_class_notice');
 }
 
 /**
  * Missing autoloader notice.
  */
-function tscraft_missing_autoloader_notice() {
+function sitecraft_missing_autoloader_notice() {
   $message = sprintf(
     /* translators: %s: composer install command */
     esc_html__('SiteCraft dependencies are missing. Please run %s in the plugin directory.', 'sitecraft'),
@@ -136,7 +143,7 @@ function tscraft_missing_autoloader_notice() {
 /**
  * Missing plugin class notice.
  */
-function tscraft_missing_plugin_class_notice() {
+function sitecraft_missing_plugin_class_notice() {
   $message = esc_html__('SiteCraft plugin class not found. Please reinstall the plugin.', 'sitecraft');
   printf('<div class="notice notice-error is-dismissible"><p>%s</p></div>', wp_kses_post($message));
 }

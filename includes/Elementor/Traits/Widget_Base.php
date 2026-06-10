@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace TSCraft\Elementor\Traits;
+namespace SiteCraft\Elementor\Traits;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -62,8 +62,8 @@ trait Widget_Base {
    * @return array
    */
   public function get_categories() {
-    $cat = $this->get_tscraft_category();
-    return !empty($cat) ? [$cat] : ['tscraft-general'];
+    $cat = $this->get_sitecraft_category();
+    return !empty($cat) ? [$cat] : ['sitecraft-general'];
   }
 
 
@@ -72,8 +72,8 @@ trait Widget_Base {
    *
    * @return string
    */
-  protected function get_tscraft_category() {
-    return 'tscraft-general';
+  protected function get_sitecraft_category() {
+    return 'sitecraft-general';
   }
 
   /**
@@ -143,7 +143,7 @@ trait Widget_Base {
     }
 
     if (!isset($cache[$key])) {
-      $widgets = \TSCraft\tscraft_get_widgets();
+      $widgets = \SiteCraft\sitecraft_get_widgets();
       $cache[$key] = $widgets[$key] ?? [];
     }
 

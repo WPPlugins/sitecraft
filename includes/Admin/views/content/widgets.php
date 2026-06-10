@@ -14,18 +14,18 @@ if (! current_user_can('manage_options')) {
   return;
 }
 
-$config = \TSCraft\tscraft_get_config();
-$widgets    = \TSCraft\tscraft_get_widgets();
-$settings = \TSCraft\tscraft_get_settings();
-$categories = \TSCraft\tscraft_get_widget_categories();
-$is_pro = \TSCraft\tscraft_is_pro_active();
+$config = \SiteCraft\sitecraft_get_config();
+$widgets    = \SiteCraft\sitecraft_get_widgets();
+$settings = \SiteCraft\sitecraft_get_settings();
+$categories = \SiteCraft\sitecraft_get_widget_categories();
+$is_pro = \SiteCraft\sitecraft_is_pro_active();
 $enabled_widgets = $settings['enabled_widgets'];
 
 $total_widgets = count($widgets);
 $active_widgets = count($settings['enabled_widgets']);
 ?>
 
-<div class="tscraft-tab-content sc_tab_content" data-tab="widgets">
+<div class="sitecraft-tab-content sc_tab_content" data-tab="widgets">
   <div class="sc_tab_content_header">
     <div class="header_heading">
       <div class="header_icon">
@@ -49,10 +49,10 @@ $active_widgets = count($settings['enabled_widgets']);
 
     <div class="header_right">
       <!-- enable all toggle -->
-      <label class="tscraft-switch sc_switcher tscraft-toggle-all">
-        <input type="checkbox" class="tscraft-toggle-all-input" data-label-enable="<?php esc_attr_e('Enable All Widgets', 'sitecraft'); ?>" data-label-disable="<?php esc_attr_e('Disable All Widgets', 'sitecraft'); ?>">
-        <span class="tscraft-slider"></span>
-        <span class="tscraft-toggle-label"><?php esc_html_e('Enable All Widgets', 'sitecraft'); ?></span>
+      <label class="sitecraft-switch sc_switcher sitecraft-toggle-all">
+        <input type="checkbox" class="sitecraft-toggle-all-input" data-label-enable="<?php esc_attr_e('Enable All Widgets', 'sitecraft'); ?>" data-label-disable="<?php esc_attr_e('Disable All Widgets', 'sitecraft'); ?>">
+        <span class="sitecraft-slider"></span>
+        <span class="sitecraft-toggle-label"><?php esc_html_e('Enable All Widgets', 'sitecraft'); ?></span>
       </label>
 
       <!-- search box -->
@@ -60,11 +60,11 @@ $active_widgets = count($settings['enabled_widgets']);
         <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" class="search_icon" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
           <path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path>
         </svg>
-        <input type="text" class="tscraft-search-input" placeholder="<?php esc_attr_e('Search widgets...', 'sitecraft'); ?>">
+        <input type="text" class="sitecraft-search-input" placeholder="<?php esc_attr_e('Search widgets...', 'sitecraft'); ?>">
       </div>
 
       <!-- types -->
-      <select class="tscraft-filter-type">
+      <select class="sitecraft-filter-type">
         <option value="all"><?php esc_html_e('All Types', 'sitecraft'); ?></option>
         <option value="free"><?php esc_html_e('Free', 'sitecraft'); ?></option>
         <option value="pro"><?php esc_html_e('Pro', 'sitecraft'); ?></option>
@@ -77,11 +77,11 @@ $active_widgets = count($settings['enabled_widgets']);
   <!-- Filter Tabs -->
   <div class="sc-category-filters">
     <?php if (!empty($categories)): ?>
-      <button class="tscraft-filter-tab active" data-filter="all">
+      <button class="sitecraft-filter-tab active" data-filter="all">
         <?php esc_html_e('All Widgets', 'sitecraft'); ?>
       </button>
       <?php foreach ($categories as $category_key => $category): ?>
-        <button class="tscraft-filter-tab" data-filter="<?php echo esc_attr($category_key) ?>">
+        <button class="sitecraft-filter-tab" data-filter="<?php echo esc_attr($category_key) ?>">
           <?php echo esc_html($category['title']); ?>
         </button>
     <?php endforeach;
@@ -90,7 +90,7 @@ $active_widgets = count($settings['enabled_widgets']);
 
   <div class="sc-category-wrapper">
     <!-- Items Groups (Categories) -->
-    <div class="tscraft-category-groups">
+    <div class="sitecraft-category-groups">
 
       <?php if (empty($config['widgets']['elements']) || ! is_array($config['widgets']['elements'])) {
         echo '<p>' . esc_html__('No widgets available.', 'sitecraft') . '</p>';
@@ -109,7 +109,7 @@ $active_widgets = count($settings['enabled_widgets']);
           }
         }
       ?>
-        <div class="tscraft-category-group" data-group="<?php echo esc_attr($category_key); ?>">
+        <div class="sitecraft-category-group" data-group="<?php echo esc_attr($category_key); ?>">
           <div class="sc_category_header">
             <div class="sc_category_header_title">
               <?php if (!empty($category['icon'])): ?>
@@ -119,18 +119,18 @@ $active_widgets = count($settings['enabled_widgets']);
               <?php endif; ?>
 
               <h3 class="title">
-                <?php echo esc_html($category['title']); ?>
+                <?php printf("%s %s", esc_html($category['title']), esc_html__('Widgets', 'sitecraft')); ?>
                 <span class="badge"><?php echo esc_html(count($category['elements'])); ?></span>
               </h3>
 
             </div>
 
             <div class="sc_category_toggle">
-              <label class="tscraft-switch sc_switcher tscraft-category-toggle">
-                <input type="checkbox" class="tscraft-category-toggle-input" name="toggle-switch" data-group="<?php echo esc_attr($category_key); ?>" data-label-enable="<?php esc_attr_e('Enable All', 'sitecraft'); ?>" data-label-disable="<?php esc_attr_e('Disable All', 'sitecraft'); ?>"
+              <label class="sitecraft-switch sc_switcher sitecraft-category-toggle">
+                <input type="checkbox" class="sitecraft-category-toggle-input" name="toggle-switch" data-group="<?php echo esc_attr($category_key); ?>" data-label-enable="<?php esc_attr_e('Enable All', 'sitecraft'); ?>" data-label-disable="<?php esc_attr_e('Disable All', 'sitecraft'); ?>"
                   <?php checked($category_active_count, count($category_widgets)); ?>>
-                <span class="tscraft-slider"></span>
-                <span class="tscraft-toggle-label"><?php esc_html_e('Enable All', 'sitecraft'); ?></span>
+                <span class="sitecraft-slider"></span>
+                <span class="sitecraft-toggle-label"><?php esc_html_e('Enable All', 'sitecraft'); ?></span>
               </label>
             </div>
           </div>
@@ -144,7 +144,7 @@ $active_widgets = count($settings['enabled_widgets']);
               $is_enabled  = in_array($widget_key, $settings['enabled_widgets'], true);
               $is_disabled = ($is_pro_feature && !$is_pro) || $is_upcoming;
 
-              $classes = ['tscraft-toggle-card sc_toggle_card'];
+              $classes = ['sitecraft-toggle-card sc_toggle_card'];
               if ($is_enabled) $classes[] = 'is-active';
               if ($is_pro_feature) $classes[] = 'is-pro';
               if ($is_upcoming) $classes[] = 'is-upcoming';
@@ -216,9 +216,9 @@ $active_widgets = count($settings['enabled_widgets']);
 
                 <?php if (!$is_upcoming): ?>
                   <!-- toggle switcher -->
-                  <label class="tscraft-switch sc_switcher">
-                    <input type="checkbox" class="tscraft-toggle-input" data-key="<?php echo esc_attr($widget_key); ?>" <?php checked($is_enabled); ?> <?php disabled($is_disabled); ?>>
-                    <span class="tscraft-slider"></span>
+                  <label class="sitecraft-switch sc_switcher">
+                    <input type="checkbox" class="sitecraft-toggle-input" data-key="<?php echo esc_attr($widget_key); ?>" <?php checked($is_enabled); ?> <?php disabled($is_disabled); ?>>
+                    <span class="sitecraft-slider"></span>
                   </label>
                 <?php endif; ?>
               </div>
@@ -230,13 +230,13 @@ $active_widgets = count($settings['enabled_widgets']);
 
     <!-- Save Button -->
     <div class="sc-save-wrapper">
-      <button type="button" class="sc-btn sc-btn-primary tscraft-save-btn" disabled>
+      <button type="button" class="sc-btn sc-btn-primary sitecraft-save-btn" disabled>
         <i class="sc-icon sci-save"></i>
         <?php esc_html_e('Save Changes', 'sitecraft'); ?>
       </button>
     </div>
 
     <!-- Nonce for AJAX -->
-    <?php wp_nonce_field('tscraft_save_widgets', 'tscraft_widgets_nonce'); ?>
+    <?php wp_nonce_field('sitecraft_save_widgets', 'sitecraft_widgets_nonce'); ?>
   </div>
 </div>

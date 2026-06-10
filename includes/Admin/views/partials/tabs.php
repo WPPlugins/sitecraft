@@ -18,8 +18,8 @@ if (!defined('ABSPATH')) {
  * @param string $tab Tab slug.
  * @return string
  */
-if (!function_exists('tscraft_get_tab_url')) {
-  function tscraft_get_tab_url($tab) {
+if (!function_exists('sitecraft_get_tab_url')) {
+  function sitecraft_get_tab_url($tab) {
 
     $tab = sanitize_key($tab);
 
@@ -47,10 +47,10 @@ if (isset($_GET['tab'])) {
  * Tab configuration.
  *
  * Developers can add/modify tabs using:
- * add_filter( 'tscraft_admin_dashboard_tabs', function( $tabs ) { ... } );
+ * add_filter( 'sitecraft_admin_dashboard_tabs', function( $tabs ) { ... } );
  */
 $tabs = apply_filters(
-  'tscraft_admin_dashboard_tabs',
+  'sitecraft_admin_dashboard_tabs',
   [
     'dashboard'    => [
       'label' => __('Dashboard', 'sitecraft'),
@@ -118,7 +118,7 @@ if (!isset($tabs[$current_tab])) {
     ?>
 
     <a
-      href="<?php echo esc_url(tscraft_get_tab_url($tab_key)); ?>"
+      href="<?php echo esc_url(sitecraft_get_tab_url($tab_key)); ?>"
       class="<?php echo esc_attr($classes); ?>"
       data-tab="<?php echo esc_attr($tab_key); ?>">
       <?php if (!empty($icon)): ?>

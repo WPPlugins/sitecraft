@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'TSCraft\\' => array($baseDir . '/includes'),
+    'SiteCraft\\' => array($baseDir . '/includes'),
 );

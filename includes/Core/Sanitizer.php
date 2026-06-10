@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace TSCraft\Core;
+namespace SiteCraft\Core;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
