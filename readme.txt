@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 7.0
 Elementor tested up to: 4.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 
 ✨ **Core Features:**
 
-**🎨 Modern Widgets (15+)**
+**🎨 Modern Widgets (28+)**
 - Advanced Post Grid with multiple layouts
 - Stylish Testimonials & Team showcases
 - Video Popup, Image Gallery, Counters
@@ -35,6 +35,7 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 - And many more professionally designed widgets
 
 **⚡ Powerful Extensions**
+- **Custom CSS** – Custom CSS within Elementor for precise design control
 - **Wrapper Link** – Transform any container into a clickable link
 - **Scroll to Top** – Elegant, customizable back-to-top button
 
@@ -163,6 +164,10 @@ Production assets:
 Production assets are generated from the source files during the build process.
 
 == Changelog ==
+
+= 1.0.4 - 10/6/2026 =
+* Fixed: .dev file
+* Fixed: Minor CSS Issues
 
 = 1.0.3 - 10/6/2026 =
 * Fixed: Archive Title Style
