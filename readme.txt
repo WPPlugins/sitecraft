@@ -1,0 +1,150 @@
+=== SiteCraft - Elementor Addons with Widgets & Extensions ===
+Contributors: themeshala
+Author URI: https://themeshala.com/
+Plugin URI: https://wordpress.org/plugins/sitecraft/
+Tags: elementor, elementor addons, elementor widgets, page builder, gsap
+Requires at least: 6.0
+Tested up to: 6.9
+Elementor tested up to: 4.0
+Requires PHP: 7.4
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Modern Elementor Addons: A lightweight, powerful toolkit with beautifully designed widgets and extensions for creative, animated websites.
+
+== Description ==
+
+SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection of modern widgets and extensions designed to elevate your WordPress site building experience.
+
+[**Live Demo**](https://sitecraft.themeshala.com/docs) | [**Documentation**](https://sitecraft.themeshala.com/docs) | [**Support**](https://wordpress.org/support/plugin/sitecraft)
+
+🚀 **Why SiteCraft Stands Out:**
+- **Modern Design Language** – Every widget follows current design trends
+- **Lightweight & Fast** – Optimized code that won't slow your site
+- **Future-Ready Architecture** – Built for tomorrow's features today
+- **Developer Friendly** – Clean, documented, extensible codebase
+
+✨ **Core Features:**
+
+**🎨 Modern Widgets (15+)**
+- Advanced Post Grid with multiple layouts
+- Stylish Testimonials & Team showcases
+- Video Popup, Image Gallery, Counters
+- Contact Form 7 styler, Social Icons
+- And many more professionally designed widgets
+
+**⚡ Powerful Extensions**
+- **Wrapper Link** – Transform any container into a clickable link
+- **Scroll to Top** – Elegant, customizable back-to-top button
+
+**🔧 For Developers**
+- Clean, documented codebase
+- Action/filter hooks for customization
+- Disable unused widgets for performance
+- Compatible with major WordPress plugins
+
+🛣️ **Roadmap (Coming Soon):**
+- ✅ **Theme Builder** (Header, Footer, Archive, Single)
+- ✅ **GSAP Animations** for smooth scroll and reveals
+- ✅ **Template Library** with ready-to-use designs
+- ✅ **Custom Post Type Builder** for advanced users
+- ✅ **WooCommerce Widgets** for online stores
+- ✅ **Premium Extension Ecosystem** with advanced features
+
+🎯 **Perfect For:**
+- **Freelancers** needing reliable, modern tools
+- **Agencies** building client websites efficiently
+- **Developers** wanting extensible, clean code
+- **Business Owners** creating professional sites quickly
+
+### 🎨 Complete Widget List
+
+SiteCraft offers a comprehensive collection of Elementor widgets:
+
+- **[Heading](https://sitecraft.themeshala.com/docs/heading/)** – Style your headings beautifully
+- **[Paragraph](https://sitecraft.themeshala.com/docs/paragraph/)** – Elegant typography options
+- **[Button](https://sitecraft.themeshala.com/docs/button/)** – Create visually appealing buttons
+- **[Image Gallery](https://sitecraft.themeshala.com/docs/image-gallery/)** – Sleek gallery layouts
+- **[Team](https://sitecraft.themeshala.com/docs/team/)** – Showcase your team with style
+- **[Video Popup](https://sitecraft.themeshala.com/docs/video-popup/)** – Engaging video presentations
+- **[Contact Form 7](https://sitecraft.themeshala.com/docs/contact-form-7/)** – Style CF7 forms effortlessly
+- **[Social Icons](https://sitecraft.themeshala.com/docs/social-icons/)** – One-click social sharing
+- **[Testimonials Grid](https://sitecraft.themeshala.com/docs/testimonials-grid/)** – Client feedback showcase
+- **[Advanced Accordion](https://sitecraft.themeshala.com/docs/advanced-accordion/)** – Stylish FAQ sections
+- **[Icon Box](https://sitecraft.themeshala.com/docs/icon-box/)** – Feature highlights with icons
+- **[Counter](https://sitecraft.themeshala.com/docs/counter/)** – Animated number counters
+- **[Countdown](https://sitecraft.themeshala.com/docs/countdown/)** – Timer for events and offers
+- **[Site Logo](https://sitecraft.themeshala.com/docs/site-logo/)** – Display your brand identity
+- **[Nav Menu](https://sitecraft.themeshala.com/docs/nav-menu/)** – Custom navigation menus
+
+### 🔧 Extensions
+
+- **[Wrapper Link](https://sitecraft.themeshala.com/docs/wrapper-link/)** – Transform entire sections into clickable links
+- **[Scroll To Top](https://sitecraft.themeshala.com/docs/scroll-to-top/)** – Elegant, customizable back-to-top button with progress indicator
+
+🔒 **Brought to you by SecureSofts**
+SiteCraft is developed with enterprise-grade security and performance standards. Every line of code is crafted for reliability and scalability.
+
+== Installation ==
+
+1. **Upload** the `sitecraft` folder to `/wp-content/plugins/` directory
+2. **Activate** the plugin through the 'Plugins' menu in WordPress
+3. **Navigate** to SiteCraft → Dashboard to configure widgets and extensions
+4. **Edit** any page with Elementor to access SiteCraft widgets
+5. **Toggle** widgets on/off from the dashboard for optimal performance
+
+**Manual Installation via FTP:**
+1. Download the plugin zip file
+2. Extract and upload the `sitecraft` folder to `/wp-content/plugins/`
+3. Activate from WordPress admin panel
+
+
+== Frequently Asked Questions ==
+
+= Do I need Elementor Pro to use SiteCraft? =
+No! SiteCraft works perfectly with the **free version** of Elementor. All widgets are fully functional with Elementor free.
+
+= Will SiteCraft slow down my website? =
+No. SiteCraft is **lightweight and performance-optimized**. You can also disable unused widgets from the Dashboard Control panel to keep your site fast and efficient.
+
+= Can I use SiteCraft on client websites? =
+Absolutely! SiteCraft is GPL licensed – use it on unlimited client websites.
+
+= Is SiteCraft translation ready? =
+Yes! SiteCraft is fully translation-ready and includes .pot files for easy localization.
+
+= How do I get support? =
+Visit the [WordPress.org support forum](https://wordpress.org/support/plugin/sitecraft) for free support. Premium support will be available with the Pro version.
+
+= Will there be a premium version? =
+Yes! SiteCraft Pro is coming with advanced features:
+- GSAP Animations & Scroll Effects
+- Theme Builder (Header, Footer, Templates)
+- Custom Post Type Builder
+- WooCommerce Widgets
+- Priority Support
+
+== Screenshots ==
+
+1. **Plugin Dashboard** – Welcome screen with quick actions and overview.
+2. **Widgets Tab** – Enable or disable widgets from a clean interface.
+3. **Extensions Tab** – Manage and toggle extensions easily.
+4. **Widget Elements** – Collection of exclusive custom widgets.
+
+== Changelog ==
+
+= 1.0.0 (April 2026) =
+* **Initial Release**
+* 15+ modern Elementor widgets
+* 2 powerful extensions (Wrapper Link, Scroll to Top)
+* Dashboard toggle system for performance optimization
+* Clean, documented codebase
+* Fully translation ready
+* Tested with WordPress 6.9 and Elementor 4.0+
+
+== Links ==
+
+* [Official Website](https://sitecraft.themeshala.com/)
+* [Documentation](https://sitecraft.themeshala.com/docs/)
+* [Support Forum](https://wordpress.org/support/plugin/sitecraft)
