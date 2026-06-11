@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 7.0
 Elementor tested up to: 4.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,7 +137,6 @@ Visit the [WordPress.org support forum](https://wordpress.org/support/plugin/sit
 = Will there be a premium version? =
 Yes! SiteCraft Pro is coming with advanced features:
 - GSAP Animations & Scroll Effects
-- Theme Builder (Header, Footer, Templates)
 - Custom Post Type Builder
 - WooCommerce Widgets
 - Priority Support
@@ -164,6 +163,10 @@ Production assets:
 Production assets are generated from the source files during the build process.
 
 == Changelog ==
+
+= 1.0.5 - 10/6/2026 =
+* Update: Speed Optimized
+* Fixed: Minor CSS Issues
 
 = 1.0.4 - 10/6/2026 =
 * Fixed: .dev file
