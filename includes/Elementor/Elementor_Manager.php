@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace SiteCraft\Elementor;
+namespace TSCraft\Elementor;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -49,25 +49,25 @@ class Elementor_Manager {
    */
   private function init_hooks() {
     // Register custom category
-    add_action('elementor/elements/categories_registered', [$this, 'tsc_register_categories']);
+    add_action('elementor/elements/categories_registered', [$this, 'tscraft_register_categories']);
 
     // Register Widgets
-    add_action('elementor/widgets/register', [$this, 'tsc_register_widgets']);
+    add_action('elementor/widgets/register', [$this, 'tscraft_register_widgets']);
 
     // Enqueue Editor Styles
-    add_action('elementor/editor/after_enqueue_styles', [$this, 'tsc_editor_enqueue_styles']);
+    add_action('elementor/editor/after_enqueue_styles', [$this, 'tscraft_editor_enqueue_styles']);
 
     // Enqueue Editor Scripts
-    add_action('elementor/editor/after_enqueue_scripts', [$this, 'tsc_editor_enqueue_scripts']);
+    add_action('elementor/editor/after_enqueue_scripts', [$this, 'tscraft_editor_enqueue_scripts']);
 
     // Register Frontend Styles
-    add_action('elementor/frontend/after_register_styles', [$this, 'tsc_frontend_register_styles']);
+    add_action('elementor/frontend/after_register_styles', [$this, 'tscraft_frontend_register_styles']);
 
     // Register Frontend Scripts
-    add_action('elementor/frontend/after_register_scripts', [$this, 'tsc_frontend_register_scripts']);
+    add_action('elementor/frontend/after_register_scripts', [$this, 'tscraft_frontend_register_scripts']);
 
     // Load all necessary extensions for Elementor
-    $this->tsc_load_extensions();
+    $this->tscraft_load_extensions();
   }
 
   /**
@@ -75,37 +75,37 @@ class Elementor_Manager {
    *
    * @param object $elements_manager Elements manager.
    */
-  public function tsc_register_categories($elements_manager) {
+  public function tscraft_register_categories($elements_manager) {
     $elements_manager->add_category(
-      'tsc-general',
+      'tscraft-general',
       [
         'title' => esc_html__('SiteCraft', 'sitecraft'),
         'icon'  => 'sc-icon sci-widget',
       ]
     );
     $elements_manager->add_category(
-      'tsc-hf',
+      'tscraft-hf',
       [
         'title' => esc_html__('SiteCraft Header & Footer', 'sitecraft'),
         'icon'  => 'sc-icon sci-widget',
       ]
     );
     $elements_manager->add_category(
-      'tsc-archive',
+      'tscraft-archive',
       [
         'title' => esc_html__('SiteCraft Archive', 'sitecraft'),
         'icon'  => 'sc-icon sci-widget',
       ]
     );
     $elements_manager->add_category(
-      'tsc-search',
+      'tscraft-search',
       [
         'title' => esc_html__('SiteCraft Search', 'sitecraft'),
         'icon'  => 'sc-icon sci-widget',
       ]
     );
     $elements_manager->add_category(
-      'tsc-single',
+      'tscraft-single',
       [
         'title' => esc_html__('SiteCraft Single', 'sitecraft'),
         'icon'  => 'sc-icon sci-widget',
@@ -118,17 +118,17 @@ class Elementor_Manager {
    *
    * @param object $widgets_manager Widgets manager.
    */
-  public function tsc_register_widgets($widgets_manager) {
-    $widgets = \SiteCraft\tsc_get_widgets();
+  public function tscraft_register_widgets($widgets_manager) {
+    $widgets = \TSCraft\tscraft_get_widgets();
 
     foreach ($widgets as $widget_key => $widget_data) {
       // Skip if widget is disabled.
-      if (!\SiteCraft\tsc_is_widget_enabled($widget_key)) {
+      if (!\TSCraft\tscraft_is_widget_enabled($widget_key)) {
         continue;
       }
 
       // Skip pro widgets if pro is not active.
-      if (!empty($widget_data['is_pro']) && !\SiteCraft\tsc_is_pro_active()) {
+      if (!empty($widget_data['is_pro']) && !\TSCraft\tscraft_is_pro_active()) {
         continue;
       }
 
@@ -138,7 +138,7 @@ class Elementor_Manager {
       }
 
       // Check dependencies.
-      if (!empty($widget_data['dependencies']) && !\SiteCraft\tsc_check_dependencies($widget_data['dependencies'])) {
+      if (!empty($widget_data['dependencies']) && !\TSCraft\tscraft_check_dependencies($widget_data['dependencies'])) {
         continue;
       }
 
@@ -146,7 +146,7 @@ class Elementor_Manager {
       $class_name = $this->get_widget_class_name($widget_key);
 
       // Check if widget class exists.
-      $widget_file = TSC_PATH . 'includes/Elementor/Widgets/' . $class_name . '.php';
+      $widget_file = TSCRAFT_PATH . 'includes/Elementor/Widgets/' . $class_name . '.php';
       if (!file_exists($widget_file)) {
         continue;
       }
@@ -180,27 +180,27 @@ class Elementor_Manager {
   /**
    * Enqueue editor styles.
    */
-  public function tsc_editor_enqueue_styles() {
-    wp_enqueue_style('tsc-elementor-editor', TSC_ASSETS_URL . 'css/editor/el-editor.min.css', [], TSC_VERSION);
+  public function tscraft_editor_enqueue_styles() {
+    wp_enqueue_style('tscraft-elementor-editor', TSCRAFT_ASSETS_URL . 'css/editor/el-editor.min.css', [], TSCRAFT_VERSION);
 
     // elementor editor icons
-    wp_enqueue_style('tsc-editor-icons', TSC_ASSETS_URL . 'css/icons/admin-icons.min.css', [], TSC_VERSION);
+    wp_enqueue_style('tscraft-editor-icons', TSCRAFT_ASSETS_URL . 'css/icons/admin-icons.min.css', [], TSCRAFT_VERSION);
   }
 
   /**
    * Enqueue editor scripts.
    */
-  public function tsc_editor_enqueue_scripts() {
-    wp_enqueue_script('tsc-elementor-editor', TSC_ASSETS_URL . 'js/editor/el-editor.min.js', ['jquery', 'elementor-editor'], TSC_VERSION, true);
+  public function tscraft_editor_enqueue_scripts() {
+    wp_enqueue_script('tscraft-elementor-editor', TSCRAFT_ASSETS_URL . 'js/editor/el-editor.min.js', ['jquery', 'elementor-editor'], TSCRAFT_VERSION, true);
 
     // Localize editor data.
     wp_localize_script(
-      'tsc-editor',
+      'tscraft-editor',
       'sitecraftEditor',
       [
-        'isPro'    => \SiteCraft\tsc_is_pro_active(),
-        'widgets'  => \SiteCraft\tsc_get_widgets(),
-        'settings' => \SiteCraft\tsc_get_settings(),
+        'isPro'    => \TSCraft\tscraft_is_pro_active(),
+        'widgets'  => \TSCraft\tscraft_get_widgets(),
+        'settings' => \TSCraft\tscraft_get_settings(),
       ]
     );
   }
@@ -208,35 +208,35 @@ class Elementor_Manager {
   /**
    * Register Frontend Styles
    */
-  public function tsc_frontend_register_styles() {
+  public function tscraft_frontend_register_styles() {
     foreach (self::get_library_styles() as $key => $style) {
-      wp_register_style($style['handler'], TSC_LIB_URL . $style['src'], $style['dep'], $style['version'], $style['media']);
+      wp_register_style($style['handler'], TSCRAFT_LIB_URL . $style['src'], $style['dep'], $style['version'], $style['media']);
     }
 
     foreach (self::get_widget_styles() as $key => $style) {
-      wp_register_style($style['handler'], TSC_ASSETS_URL . 'css/' . $style['src'], $style['dep'], $style['version'], $style['media']);
+      wp_register_style($style['handler'], TSCRAFT_ASSETS_URL . 'css/' . $style['src'], $style['dep'], $style['version'], $style['media']);
     }
   }
 
   /**
    * Register Frontend Scripts
    */
-  public function tsc_frontend_register_scripts() {
+  public function tscraft_frontend_register_scripts() {
     foreach (self::get_library_scripts() as $key => $script) {
-      wp_register_script($script['handler'], TSC_LIB_URL . $script['src'], $script['dep'], $script['version'], $script['arg']);
+      wp_register_script($script['handler'], TSCRAFT_LIB_URL . $script['src'], $script['dep'], $script['version'], $script['arg']);
     }
 
     foreach (self::get_widget_scripts() as $key => $script) {
-      wp_register_script($script['handler'], TSC_ASSETS_URL . 'js/' . $script['src'], $script['dep'], $script['version'], $script['arg']);
+      wp_register_script($script['handler'], TSCRAFT_ASSETS_URL . 'js/' . $script['src'], $script['dep'], $script['version'], $script['arg']);
     }
   }
 
   /**
    * Dynamically load all extensions
    */
-  public function tsc_load_extensions() {
-    $extensions = \SiteCraft\tsc_get_extensions();
-    $settings   = \SiteCraft\tsc_get_settings();
+  public function tscraft_load_extensions() {
+    $extensions = \TSCraft\tscraft_get_extensions();
+    $settings   = \TSCraft\tscraft_get_settings();
 
     foreach ($extensions as $ext_key => $extension) {
       // Skip if not enabled.
@@ -245,7 +245,7 @@ class Elementor_Manager {
       }
 
       // Skip pro extensions.
-      if (!empty($extension['is_pro']) && !\SiteCraft\tsc_is_pro_active()) {
+      if (!empty($extension['is_pro']) && !\TSCraft\tscraft_is_pro_active()) {
         continue;
       }
 
@@ -308,7 +308,7 @@ class Elementor_Manager {
     $class_name = ucwords($class_name);
     $class_name = str_replace(' ', '_', $class_name);
 
-    return "\\SiteCraft\\Extensions\\{$class_name}";
+    return "\\TSCraft\\Extensions\\{$class_name}";
   }
 
   /**

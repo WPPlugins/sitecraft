@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Extensions;
+namespace TSCraft\Extensions;
 
 /**
  *  Scroll to Top Elementor Site Setting
@@ -79,9 +79,9 @@ class Sc_Scroll_To_Top extends Tab_Base {
   public function enqueue_editor_scripts() {
     wp_enqueue_script(
       'sc-scroll-to-top-editor',
-      TSC_ASSETS_URL . 'js/extensions/scroll-to-top-editor.min.js',
+      TSCRAFT_ASSETS_URL . 'js/extensions/scroll-to-top-editor.min.js',
       ['jquery', 'elementor-editor'],
-      TSC_VERSION,
+      TSCRAFT_VERSION,
       true
     );
   }
@@ -100,17 +100,17 @@ class Sc_Scroll_To_Top extends Tab_Base {
     // Enqueue CSS
     wp_enqueue_style(
       'sc-scroll-to-top',
-      TSC_ASSETS_URL . 'css/extensions/scroll-to-top.min.css',
+      TSCRAFT_ASSETS_URL . 'css/extensions/scroll-to-top.min.css',
       [],
-      TSC_VERSION
+      TSCRAFT_VERSION
     );
 
     // Enqueue JS
     wp_enqueue_script(
       'sc-scroll-to-top',
-      TSC_ASSETS_URL . 'js/extensions/scroll-to-top.min.js',
+      TSCRAFT_ASSETS_URL . 'js/extensions/scroll-to-top.min.js',
       ['jquery'],
-      TSC_VERSION,
+      TSCRAFT_VERSION,
       true
     );
 
@@ -224,8 +224,8 @@ class Sc_Scroll_To_Top extends Tab_Base {
           ],
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
-          '.tsc-addons .sc-scroll-icon svg' => 'max-width: {{SIZE}}{{UNIT}};',
+          '.tscraft-addons .sc-scroll-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+          '.tscraft-addons .sc-scroll-icon svg' => 'max-width: {{SIZE}}{{UNIT}};',
         ],
         'condition'  => ['sc_enable_scroll_to_top!' => ''],
       ]
@@ -248,8 +248,8 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 45,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top'               => 'width: {{SIZE}}{{UNIT}};',
-          '.tsc-addons .sc-scroll-to-top.layout-circle' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+          '.tscraft-addons .sc-scroll-to-top'               => 'width: {{SIZE}}{{UNIT}};',
+          '.tscraft-addons .sc-scroll-to-top.layout-circle' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!' => '',
@@ -274,7 +274,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 45,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top' => 'height: {{SIZE}}{{UNIT}};',
+          '.tscraft-addons .sc-scroll-to-top' => 'height: {{SIZE}}{{UNIT}};',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!' => '',
@@ -300,7 +300,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 5,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top' => 'border-radius: {{SIZE}}{{UNIT}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'border-radius: {{SIZE}}{{UNIT}}',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!' => '',
@@ -353,7 +353,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 20,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top' => 'bottom: {{SIZE}}{{UNIT}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'bottom: {{SIZE}}{{UNIT}}',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!' => '',
@@ -388,7 +388,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 20,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top' => 'left: {{SIZE}}{{UNIT}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'left: {{SIZE}}{{UNIT}}',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!'  => '',
@@ -424,7 +424,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 20,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top' => 'right: {{SIZE}}{{UNIT}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'right: {{SIZE}}{{UNIT}}',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!'  => '',
@@ -450,7 +450,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'size' => 9999,
         ],
         'selectors'  => [
-          '.tsc-addons .sc-scroll-to-top' => 'z-index: {{SIZE}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'z-index: {{SIZE}}',
         ],
         'condition'  => [
           'sc_enable_scroll_to_top!' => '',
@@ -464,7 +464,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
         'type'      => Controls_Manager::COLOR,
         'default'   => '#ffffff',
         'selectors' => [
-          '.tsc-addons .sc-scroll-to-top.layout-circle svg.progress-circle path' => 'stroke: {{VALUE}};',
+          '.tscraft-addons .sc-scroll-to-top.layout-circle svg.progress-circle path' => 'stroke: {{VALUE}};',
         ],
         'separator' => 'before',
         'condition' => [
@@ -491,7 +491,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
         'type'      => Controls_Manager::COLOR,
         'default'   => '',
         'selectors' => [
-          '.tsc-addons .sc-scroll-to-top' => 'color: {{VALUE}}; fill: {{VALUE}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'color: {{VALUE}}; fill: {{VALUE}}',
         ],
         'separator' => 'before',
         'condition' => [
@@ -506,7 +506,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
         'type'      => Controls_Manager::COLOR,
         'default'   => '',
         'selectors' => [
-          '.tsc-addons .sc-scroll-to-top' => 'background-color: {{VALUE}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'background-color: {{VALUE}}',
         ],
         'condition' => [
           'sc_enable_scroll_to_top!' => '',
@@ -530,7 +530,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
         'label'     => esc_html__('Icon Color', 'sitecraft'),
         'type'      => Controls_Manager::COLOR,
         'selectors' => [
-          '.tsc-addons .sc-scroll-to-top:hover' => 'color: {{VALUE}}; fill: {{VALUE}}',
+          '.tscraft-addons .sc-scroll-to-top:hover' => 'color: {{VALUE}}; fill: {{VALUE}}',
         ],
         'separator' => 'before',
         'condition' => [
@@ -544,7 +544,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
         'label'     => esc_html__('Background Color', 'sitecraft'),
         'type'      => Controls_Manager::COLOR,
         'selectors' => [
-          '.tsc-addons .sc-scroll-to-top:hover' => 'background-color: {{VALUE}}',
+          '.tscraft-addons .sc-scroll-to-top:hover' => 'background-color: {{VALUE}}',
         ],
         'condition' => [
           'sc_enable_scroll_to_top!' => '',
@@ -576,7 +576,7 @@ class Sc_Scroll_To_Top extends Tab_Base {
           'luminosity'  => 'Luminosity',
         ],
         'selectors' => [
-          '.tsc-addons .sc-scroll-to-top' => 'mix-blend-mode: {{VALUE}}',
+          '.tscraft-addons .sc-scroll-to-top' => 'mix-blend-mode: {{VALUE}}',
         ],
         'condition' => ['sc_enable_scroll_to_top!' => ''],
       ]

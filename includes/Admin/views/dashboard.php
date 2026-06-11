@@ -40,13 +40,13 @@ if (!in_array($current_tab, $allowed_tabs, true)) {
 ?>
 <div class="sc-admin-notices"></div>
 
-<div class="tsc-dashboard">
+<div class="tscraft-dashboard">
   <!-- Header -->
   <header class="sc_header">
     <div class="sc_header_inner">
       <div class="sc_header_logo">
         <div class="sc_logo_img">
-          <img src="<?php echo esc_url(TSC_ASSETS_URL . 'images/admin/admin-logo.svg'); ?>" alt="SiteCraft">
+          <img src="<?php echo esc_url(TSCRAFT_ASSETS_URL . 'images/admin/admin-logo.svg'); ?>" alt="SiteCraft">
         </div>
         <div class="sc_logo_text">
           <span class="brand_text">SiteCraft</span>
@@ -54,14 +54,14 @@ if (!in_array($current_tab, $allowed_tabs, true)) {
         </div>
 
         <div class="sc_plugin_version">
-          <?php echo esc_html('v' . TSC_VERSION); ?>
+          <?php echo esc_html('v' . TSCRAFT_VERSION); ?>
         </div>
       </div>
 
       <div class="sc_header_right">
-        <!-- <?php if (!\SiteCraft\tsc_is_pro_active()): ?>
+        <!-- <?php if (!\TSCraft\tscraft_is_pro_active()): ?>
           <a
-            href="<?php echo esc_url(admin_url('admin.php?page=tsc-upgrade')); ?>"
+            href="<?php echo esc_url(admin_url('admin.php?page=tscraft-upgrade')); ?>"
             class="sc-btn sc-btn-primary">
             <?php esc_html_e('Get Full Control', 'sitecraft'); ?>
             <i class="sc-icon sci-arrow-up-right"></i>

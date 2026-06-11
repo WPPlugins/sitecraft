@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Elementor\Widgets;
+namespace TSCraft\Elementor\Widgets;
 
 /**
  * Heading Elementor Widget
@@ -15,7 +15,7 @@ use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
-use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -34,12 +34,12 @@ class Heading extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tsc-frontend'];
+    return ['tscraft-frontend'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tsc-frontend'];
+    return ['tscraft-frontend'];
   }
 
   protected function is_dynamic_content(): bool {

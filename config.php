@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace SiteCraft;
+namespace TSCraft;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -18,7 +18,7 @@ if (! defined('ABSPATH')) {
  *
  * @return array
  */
-function tsc_get_config() {
+function tscraft_get_config() {
   return [
     'widgets'      => [
       'is_active' => true,
@@ -342,8 +342,8 @@ function tsc_get_config() {
  *
  * @return array
  */
-function tsc_get_widgets() {
-  $config  = tsc_get_config();
+function tscraft_get_widgets() {
+  $config  = tscraft_get_config();
   $widgets = [];
 
   if (! empty($config['widgets']['elements'])) {
@@ -370,8 +370,8 @@ function tsc_get_widgets() {
  *
  * @return array
  */
-function tsc_get_pro_widgets() {
-  $config  = tsc_get_config();
+function tscraft_get_pro_widgets() {
+  $config  = tscraft_get_config();
   $widgets = [];
 
   if (! empty($config['widgets']['elements'])) {
@@ -407,8 +407,8 @@ function tsc_get_pro_widgets() {
  *
  * @return array
  */
-function tsc_get_extensions() {
-  $config     = tsc_get_config();
+function tscraft_get_extensions() {
+  $config     = tscraft_get_config();
   $extensions = [];
 
   if (! empty($config['extensions']['elements'])) {
@@ -435,8 +435,8 @@ function tsc_get_extensions() {
  *
  * @return array
  */
-function tsc_get_integrations() {
-  $config       = tsc_get_config();
+function tscraft_get_integrations() {
+  $config       = tscraft_get_config();
   $integrations = [];
 
   if (! empty($config['integrations']['elements'])) {
@@ -463,8 +463,8 @@ function tsc_get_integrations() {
  *
  * @return array
  */
-function tsc_get_widget_categories() {
-  $config     = tsc_get_config();
+function tscraft_get_widget_categories() {
+  $config     = tscraft_get_config();
   $categories = [];
 
   if (! empty($config['widgets']['elements'])) {
@@ -492,8 +492,8 @@ function tsc_get_widget_categories() {
  *
  * @return array
  */
-function tsc_get_extension_categories() {
-  $config     = tsc_get_config();
+function tscraft_get_extension_categories() {
+  $config     = tscraft_get_config();
   $categories = [];
 
   if (! empty($config['extensions']['elements'])) {
@@ -521,8 +521,8 @@ function tsc_get_extension_categories() {
  *
  * @return array
  */
-function tsc_get_advanced_settings() {
-  $config   = tsc_get_config();
+function tscraft_get_advanced_settings() {
+  $config   = tscraft_get_config();
   $settings = [];
 
   if (!empty($config['advanced']['elements'])) {
@@ -549,8 +549,8 @@ function tsc_get_advanced_settings() {
  *
  * @return bool
  */
-function tsc_is_pro_active() {
-  return defined('TSC_PRO_VERSION');
+function tscraft_is_pro_active() {
+  return defined('TSCRAFT_PRO_VERSION');
 }
 
 /**
@@ -558,8 +558,8 @@ function tsc_is_pro_active() {
  *
  * @return array
  */
-function tsc_get_settings() {
-  $config = tsc_get_config();
+function tscraft_get_settings() {
+  $config = tscraft_get_config();
 
   // Build default advanced settings 
   $advanced_defaults = [];
@@ -574,13 +574,13 @@ function tsc_get_settings() {
   }
 
   $defaults = [
-    'enabled_widgets'     => array_keys(tsc_get_widgets()),
+    'enabled_widgets'     => array_keys(tscraft_get_widgets()),
     'enabled_extensions'  => [],
     'enabled_integrations' => [],
     'advanced_settings'   => $advanced_defaults,
   ];
 
-  $settings = get_option('tsc_settings', []);
+  $settings = get_option('tscraft_settings', []);
 
   // Ensure advanced_settings exists
   if (!isset($settings['advanced_settings'])) {
@@ -602,8 +602,8 @@ function tsc_get_settings() {
  * @param string $widget_key Widget key.
  * @return bool
  */
-function tsc_is_widget_enabled($widget_key) {
-  $settings = tsc_get_settings();
+function tscraft_is_widget_enabled($widget_key) {
+  $settings = tscraft_get_settings();
   return in_array($widget_key, $settings['enabled_widgets'], true);
 }
 
@@ -613,8 +613,8 @@ function tsc_is_widget_enabled($widget_key) {
  * @param string $extension_key Extension key.
  * @return bool
  */
-function tsc_is_extension_enabled($extension_key) {
-  $settings = tsc_get_settings();
+function tscraft_is_extension_enabled($extension_key) {
+  $settings = tscraft_get_settings();
   return in_array($extension_key, $settings['enabled_extensions'], true);
 }
 
@@ -624,8 +624,8 @@ function tsc_is_extension_enabled($extension_key) {
  * @param string $integration_key Integration key.
  * @return bool
  */
-function tsc_is_integration_enabled($integration_key) {
-  $settings = tsc_get_settings();
+function tscraft_is_integration_enabled($integration_key) {
+  $settings = tscraft_get_settings();
   return in_array($integration_key, $settings['enabled_integrations'], true);
 }
 
@@ -635,8 +635,8 @@ function tsc_is_integration_enabled($integration_key) {
  * @param string $setting_key Setting key.
  * @return bool
  */
-function tsc_is_advanced_enabled($setting_key) {
-  $settings = tsc_get_settings();
+function tscraft_is_advanced_enabled($setting_key) {
+  $settings = tscraft_get_settings();
   return !empty($settings['advanced_settings'][$setting_key]);
 }
 
@@ -646,7 +646,7 @@ function tsc_is_advanced_enabled($setting_key) {
  * @param array $dependencies Dependencies array.
  * @return bool
  */
-function tsc_check_dependencies($dependencies) {
+function tscraft_check_dependencies($dependencies) {
   if (empty($dependencies)) {
     return true;
   }

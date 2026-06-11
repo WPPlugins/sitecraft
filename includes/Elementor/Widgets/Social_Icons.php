@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Elementor\Widgets;
+namespace TSCraft\Elementor\Widgets;
 
 /**
  * Social Icons Elementor Widget
@@ -14,7 +14,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Icons_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
-use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -33,12 +33,12 @@ class Social_Icons extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tsc-frontend'];
+    return ['tscraft-frontend'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tsc-frontend'];
+    return ['tscraft-frontend'];
   }
 
   protected function is_dynamic_content(): bool {

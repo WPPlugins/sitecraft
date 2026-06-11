@@ -10,13 +10,13 @@ if (!defined('ABSPATH')) {
   exit;
 }
 
-$settings = \SiteCraft\tsc_get_settings();
-$total_widgets = count(\SiteCraft\tsc_get_widgets());
-$total_pro_widgets = count(\SiteCraft\tsc_get_pro_widgets());
+$settings = \TSCraft\tscraft_get_settings();
+$total_widgets = count(\TSCraft\tscraft_get_widgets());
+$total_pro_widgets = count(\TSCraft\tscraft_get_pro_widgets());
 $enabled_widgets = count($settings['enabled_widgets']);
-$total_extensions = count(\SiteCraft\tsc_get_extensions());
+$total_extensions = count(\TSCraft\tscraft_get_extensions());
 $enabled_extensions = count($settings['enabled_extensions']);
-$total_integrations = count(\SiteCraft\tsc_get_integrations());
+$total_integrations = count(\TSCraft\tscraft_get_integrations());
 $enabled_integrations = count($settings['enabled_integrations']);
 
 
@@ -48,7 +48,7 @@ function get_tab_url($tab) {
           <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap fill-current text-yellow-300">
             <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
           </svg>
-          <?php printf('v%s - Now Live', esc_html(TSC_VERSION)); ?>
+          <?php printf('v%s - Now Live', esc_html(TSCRAFT_VERSION)); ?>
         </span>
         <span class="tag_item">
           <span class="sc-pulse"></span>

@@ -6,12 +6,12 @@
  * @package SiteCraft
  */
 
-namespace SiteCraft\Core;
+namespace TSCraft\Core;
 
-use SiteCraft\Admin\Admin;
-use SiteCraft\Assets\Assets;
-use SiteCraft\Ajax\Ajax;
-use SiteCraft\Elementor\Elementor_Manager;
+use TSCraft\Admin\Admin;
+use TSCraft\Assets\Assets;
+use TSCraft\Ajax\Ajax;
+use TSCraft\Elementor\Elementor_Manager;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -56,8 +56,8 @@ final class Plugin {
     add_action('plugins_loaded', [$this, 'on_plugins_loaded'], 0);
     add_action('admin_init', [$this, 'redirect_after_activation']);
 
-    register_activation_hook(TSC_FILE, [$this, 'activate']);
-    register_deactivation_hook(TSC_FILE, [$this, 'deactivate']);
+    register_activation_hook(TSCRAFT_FILE, [$this, 'activate']);
+    register_deactivation_hook(TSCRAFT_FILE, [$this, 'deactivate']);
   }
 
   /**
@@ -100,12 +100,12 @@ final class Plugin {
    */
   public function redirect_after_activation() {
     // Check if we should redirect.
-    if (! get_transient('tsc_activation_redirect')) {
+    if (! get_transient('tscraft_activation_redirect')) {
       return;
     }
 
     // Delete the transient.
-    delete_transient('tsc_activation_redirect');
+    delete_transient('tscraft_activation_redirect');
 
     // Bail if activating from network or doing bulk activation.
     $activate_multi = isset($_GET['activate-multi']) ? sanitize_text_field(wp_unslash($_GET['activate-multi'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Safe read-only usage.
@@ -123,19 +123,19 @@ final class Plugin {
    */
   public function activate() {
     // Set default options.
-    if (! get_option('tsc_settings')) {
+    if (! get_option('tscraft_settings')) {
       $defaults = [
-        'enabled_widgets'     => array_keys(\SiteCraft\tsc_get_widgets()),
+        'enabled_widgets'     => array_keys(\TSCraft\tscraft_get_widgets()),
         'enabled_extensions'  => [],
         'enabled_integrations' => [],
         'advanced_settings' => [],
       ];
-      update_option('tsc_settings', $defaults);
+      update_option('tscraft_settings', $defaults);
     }
 
     // Set redirect flag.
-    if (get_transient('tsc_activation_redirect')) {
-      delete_transient('tsc_activation_redirect');
+    if (get_transient('tscraft_activation_redirect')) {
+      delete_transient('tscraft_activation_redirect');
 
       if (!isset($_GET['activate-multi'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Safe read-only usage.
         wp_safe_redirect(admin_url('admin.php?page=sitecraft'));
@@ -168,7 +168,7 @@ final class Plugin {
       'manage_options',
       'sitecraft',
       [$this, 'render_requirements_page'],
-      TSC_ASSETS_URL . 'images/admin/dashboard-icon.svg',
+      TSCRAFT_ASSETS_URL . 'images/admin/dashboard-icon.svg',
       80
     );
   }

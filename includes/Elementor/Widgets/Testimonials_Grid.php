@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Elementor\Widgets;
+namespace TSCraft\Elementor\Widgets;
 
 /**
  * Testimonial Grid Elementor Widget
@@ -18,7 +18,7 @@ use Elementor\Icons_Manager;
 use Elementor\Repeater;
 use Elementor\Utils;
 use Elementor\Widget_Base;
-use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -37,12 +37,12 @@ class Testimonials_Grid extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tsc-frontend', 'sc-testimonials-grid'];
+    return ['tscraft-frontend', 'sc-testimonials-grid'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tsc-frontend'];
+    return ['tscraft-frontend'];
   }
 
   protected function is_dynamic_content(): bool {

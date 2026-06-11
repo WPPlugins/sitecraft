@@ -6,9 +6,9 @@
  * @package SiteCraft
  */
 
-namespace SiteCraft\Ajax;
+namespace TSCraft\Ajax;
 
-use SiteCraft\Core\Sanitizer;
+use TSCraft\Core\Sanitizer;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -51,31 +51,31 @@ class Ajax {
    */
   private function init_hooks() {
     // Widget toggle.
-    add_action('wp_ajax_tsc_toggle_widget', [$this, 'toggle_widget']);
+    add_action('wp_ajax_tscraft_toggle_widget', [$this, 'toggle_widget']);
 
     // Extension toggle.
-    add_action('wp_ajax_tsc_toggle_extension', [$this, 'toggle_extension']);
+    add_action('wp_ajax_tscraft_toggle_extension', [$this, 'toggle_extension']);
 
     // Integration toggle.
-    add_action('wp_ajax_tsc_toggle_integration', [$this, 'toggle_integration']);
+    add_action('wp_ajax_tscraft_toggle_integration', [$this, 'toggle_integration']);
 
     // Category toggle.
-    add_action('wp_ajax_tsc_toggle_category', [$this, 'toggle_category']);
+    add_action('wp_ajax_tscraft_toggle_category', [$this, 'toggle_category']);
 
     // Bulk save settings
-    add_action('wp_ajax_tsc_save_items', [$this, 'save_items']);
+    add_action('wp_ajax_tscraft_save_items', [$this, 'save_items']);
 
     // Settings toggle.
-    add_action('wp_ajax_tsc_save_advanced_settings', [$this, 'save_advanced_settings']);
+    add_action('wp_ajax_tscraft_save_advanced_settings', [$this, 'save_advanced_settings']);
 
     // Export settings
-    add_action('wp_ajax_tsc_export_settings', [$this, 'export_settings']);
+    add_action('wp_ajax_tscraft_export_settings', [$this, 'export_settings']);
 
     // Import settings
-    add_action('wp_ajax_tsc_import_settings', [$this, 'import_settings']);
+    add_action('wp_ajax_tscraft_import_settings', [$this, 'import_settings']);
 
     // Reset settings
-    add_action('wp_ajax_tsc_reset_settings', [$this, 'reset_settings']);
+    add_action('wp_ajax_tscraft_reset_settings', [$this, 'reset_settings']);
   }
 
   /**
@@ -83,7 +83,7 @@ class Ajax {
    */
   public function toggle_widget() {
     // Verify nonce.
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -101,7 +101,7 @@ class Ajax {
     }
 
     // Get current settings.
-    $settings = \SiteCraft\tsc_get_settings();
+    $settings = \TSCraft\tscraft_get_settings();
 
     // Update widget status.
     if ($is_enabled) {
@@ -114,7 +114,7 @@ class Ajax {
     }
 
     // Save settings.
-    $updated = update_option('tsc_settings', $settings);
+    $updated = update_option('tscraft_settings', $settings);
 
     if ($updated) {
       wp_send_json_success([
@@ -131,7 +131,7 @@ class Ajax {
    */
   public function toggle_extension() {
     // Verify nonce.
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -149,7 +149,7 @@ class Ajax {
     }
 
     // Get current settings.
-    $settings = \SiteCraft\tsc_get_settings();
+    $settings = \TSCraft\tscraft_get_settings();
 
     // Ensure enabled_extensions exists
     if (!isset($settings['enabled_extensions'])) {
@@ -167,7 +167,7 @@ class Ajax {
     }
 
     // Save settings.
-    $updated = update_option('tsc_settings', $settings);
+    $updated = update_option('tscraft_settings', $settings);
 
     if ($updated) {
       wp_send_json_success([
@@ -184,7 +184,7 @@ class Ajax {
    */
   public function toggle_integration() {
     // Verify nonce.
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -202,7 +202,7 @@ class Ajax {
     }
 
     // Get current settings.
-    $settings = \SiteCraft\tsc_get_settings();
+    $settings = \TSCraft\tscraft_get_settings();
 
     // Ensure enabled_integrations exists
     if (!isset($settings['enabled_integrations'])) {
@@ -220,7 +220,7 @@ class Ajax {
     }
 
     // Save settings.
-    $updated = update_option('tsc_settings', $settings);
+    $updated = update_option('tscraft_settings', $settings);
 
     if ($updated) {
       wp_send_json_success([
@@ -237,7 +237,7 @@ class Ajax {
    */
   public function toggle_category() {
     // Verify nonce.
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -256,8 +256,8 @@ class Ajax {
     }
 
     // Get config and settings.
-    $config   = \SiteCraft\tsc_get_config();
-    $settings = \SiteCraft\tsc_get_settings();
+    $config   = \TSCraft\tscraft_get_config();
+    $settings = \TSCraft\tscraft_get_settings();
 
     // Determine settings key
     $settings_key = '';
@@ -299,7 +299,7 @@ class Ajax {
     }
 
     // Save settings.
-    $updated = update_option('tsc_settings', $settings);
+    $updated = update_option('tscraft_settings', $settings);
 
     if ($updated) {
       wp_send_json_success([
@@ -316,7 +316,7 @@ class Ajax {
    */
   public function save_items() {
     // Verify nonce - with proper error response
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token. Please refresh the page.', 'sitecraft')]);
     }
 
@@ -342,7 +342,7 @@ class Ajax {
     }
 
     // Get current settings
-    $settings = get_option('tsc_settings', []);
+    $settings = get_option('tscraft_settings', []);
 
     // Define allowed item types and their corresponding settings keys
     $allowed_types = [
@@ -362,7 +362,7 @@ class Ajax {
     $settings[$settings_key] = $items;
 
     // Save to database
-    $updated = update_option('tsc_settings', $settings);
+    $updated = update_option('tscraft_settings', $settings);
 
     if ($updated) {
       wp_send_json_success([
@@ -376,7 +376,7 @@ class Ajax {
       ]);
     } else {
       // Check if settings are the same (no update needed)
-      $current_settings = get_option('tsc_settings', []);
+      $current_settings = get_option('tscraft_settings', []);
       if (isset($current_settings[$settings_key]) && $current_settings[$settings_key] === $items) {
         wp_send_json_success([
           'message' => __('No changes detected.', 'sitecraft'),
@@ -395,7 +395,7 @@ class Ajax {
    */
   public function save_advanced_settings() {
     // Verify nonce
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -412,7 +412,7 @@ class Ajax {
     }
 
     // Get config to validate settings
-    $config = \SiteCraft\tsc_get_config();
+    $config = \TSCraft\tscraft_get_config();
     $advanced_config = $config['advanced']['elements'] ?? [];
 
     // Build allowed settings list from config
@@ -437,7 +437,7 @@ class Ajax {
         continue;
       }
 
-      if ($allowed_settings[$key]['is_pro'] && !\SiteCraft\tsc_is_pro_active()) {
+      if ($allowed_settings[$key]['is_pro'] && !\TSCraft\tscraft_is_pro_active()) {
         wp_send_json_error([
           'message' => sprintf(
             /* translators: %s: display key */
@@ -451,7 +451,7 @@ class Ajax {
     }
 
     // Get current settings
-    $current_settings = get_option('tsc_settings', []);
+    $current_settings = get_option('tscraft_settings', []);
 
     // Ensure advanced_settings exists
     if (!isset($current_settings['advanced_settings'])) {
@@ -465,7 +465,7 @@ class Ajax {
     );
 
     // Save to database
-    $updated = update_option('tsc_settings', $current_settings);
+    $updated = update_option('tscraft_settings', $current_settings);
 
     if ($updated) {
       // Prepare submenu states for JS
@@ -514,7 +514,7 @@ class Ajax {
    */
   public function export_settings() {
     // Verify nonce
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -530,11 +530,11 @@ class Ajax {
     $export_advanced = isset($_POST['export_advanced']) && $_POST['export_advanced'] === 'true';
 
     // Get current settings
-    $settings = \SiteCraft\tsc_get_settings();
+    $settings = \TSCraft\tscraft_get_settings();
 
     // Build export data
     $export_data = [
-      'version' => TSC_VERSION,
+      'version' => TSCRAFT_VERSION,
       'date' => current_time('mysql'),
       'site_url' => home_url(),
       'settings' => []
@@ -557,7 +557,7 @@ class Ajax {
     }
 
     // Generate filename
-    $filename = 'tsc-settings-' . wp_date('Y-m-d-His') . '.json';
+    $filename = 'tscraft-settings-' . wp_date('Y-m-d-His') . '.json';
 
     wp_send_json_success([
       'message' => __('Export ready!', 'sitecraft'),
@@ -572,7 +572,7 @@ class Ajax {
    */
   public function import_settings() {
     // Verify nonce
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -624,7 +624,7 @@ class Ajax {
     $import_advanced     = isset($_POST['import_advanced']) && $_POST['import_advanced'] === 'true';
 
     // Get current settings
-    $current_settings = get_option('tsc_settings', []);
+    $current_settings = get_option('tscraft_settings', []);
 
     // Merge safely
     if ($import_widgets && isset($clean_settings['enabled_widgets'])) {
@@ -644,7 +644,7 @@ class Ajax {
     }
 
     // Save
-    $updated = update_option('tsc_settings', $current_settings);
+    $updated = update_option('tscraft_settings', $current_settings);
 
     if ($updated) {
       wp_send_json_success([
@@ -662,7 +662,7 @@ class Ajax {
    */
   public function reset_settings() {
     // Verify nonce
-    if (!check_ajax_referer('tsc_admin_nonce', 'nonce', false)) {
+    if (!check_ajax_referer('tscraft_admin_nonce', 'nonce', false)) {
       wp_send_json_error(['message' => __('Invalid security token.', 'sitecraft')]);
     }
 
@@ -679,7 +679,7 @@ class Ajax {
     }
 
     // Get config to determine default states
-    $config = \SiteCraft\tsc_get_config();
+    $config = \TSCraft\tscraft_get_config();
 
     // ===== BUILD DEFAULTS FROM CONFIG =====
 
@@ -749,7 +749,7 @@ class Ajax {
     ];
 
     // Save defaults
-    $reset = update_option('tsc_settings', $defaults);
+    $reset = update_option('tscraft_settings', $defaults);
 
     if ($reset) {
       wp_send_json_success([

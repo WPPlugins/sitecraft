@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Elementor\Widgets;
+namespace TSCraft\Elementor\Widgets;
 
 /**
  * Icon Box Elementor Widget
@@ -16,7 +16,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use Elementor\Utils;
 use Elementor\Widget_Base;
-use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -35,12 +35,12 @@ class Icon_Box extends Widget_Base {
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tsc-frontend', 'sc-icon-box'];
+    return ['tscraft-frontend', 'sc-icon-box'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tsc-frontend'];
+    return ['tscraft-frontend'];
   }
 
   protected function is_dynamic_content(): bool {

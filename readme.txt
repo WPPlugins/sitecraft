@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 6.9
 Elementor tested up to: 4.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,7 +132,14 @@ Yes! SiteCraft Pro is coming with advanced features:
 3. **Extensions Tab** – Manage and toggle extensions easily.
 4. **Widget Elements** – Collection of exclusive custom widgets.
 
+== Development ==
+Unminified source files are available in the /assets/src/ directory.
+
 == Changelog ==
+
+= 1.0.1 - 10/5/2026 =
+* Added: Custom CSS extension
+* Fixed: Widgets category sorting
 
 = 1.0.0 (April 2026) =
 * **Initial Release**

@@ -6,7 +6,7 @@
  * @package SiteCraft
  */
 
-namespace SiteCraft\Admin;
+namespace TSCraft\Admin;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -30,7 +30,7 @@ class Admin {
    *
    * @var string
    */
-  private $template_path = TSC_ADMIN_PATH . 'views/';
+  private $template_path = TSCRAFT_ADMIN_PATH . 'views/';
 
   /**
    * Get instance.
@@ -55,14 +55,14 @@ class Admin {
    * Initialize hooks.
    */
   private function init_hooks() {
-    add_action('admin_menu', [$this, 'tsc_register_admin_pages']);
-    add_filter('plugin_action_links_' . TSC_BASENAME, [$this, 'add_action_links']);
+    add_action('admin_menu', [$this, 'tscraft_register_admin_pages']);
+    add_filter('plugin_action_links_' . TSCRAFT_BASENAME, [$this, 'add_action_links']);
   }
 
   /**
    * Add admin menu pages.
    */
-  public function tsc_register_admin_pages() {
+  public function tscraft_register_admin_pages() {
 
     // Main menu page.
     add_menu_page(
@@ -89,8 +89,8 @@ class Admin {
 
 
     // ========== DYNAMIC SUBMENUS FROM FLAT ADVANCED SETTINGS ==========
-    $config = \SiteCraft\tsc_get_config();
-    $settings = \SiteCraft\tsc_get_settings();
+    $config = \TSCraft\tscraft_get_config();
+    $settings = \TSCraft\tscraft_get_settings();
     $advanced_settings = $settings['advanced_settings'] ?? [];
 
     if (!empty($config['advanced']['elements'])) {
@@ -107,7 +107,7 @@ class Admin {
             // 2. Setting is enabled
             // 3. Not a pro feature OR pro is active
             if ($has_submenu && $is_enabled) {
-              if ($is_pro && !\SiteCraft\tsc_is_pro_active()) {
+              if ($is_pro && !\TSCraft\tscraft_is_pro_active()) {
                 continue; // Skip pro submenus if pro not active
               }
 
@@ -126,7 +126,7 @@ class Admin {
       }
     }
 
-    $sub_menus = apply_filters('tsc_admin_sub_menus', $sub_menus);
+    $sub_menus = apply_filters('tscraft_admin_sub_menus', $sub_menus);
 
     foreach ($sub_menus as $sub_menu) {
       add_submenu_page(...$sub_menu);
@@ -139,7 +139,7 @@ class Admin {
    * @return string
    */
   private function get_menu_icon() {
-    return TSC_ASSETS_URL . 'images/admin/dashboard-icon.svg';
+    return TSCRAFT_ASSETS_URL . 'images/admin/dashboard-icon.svg';
   }
 
 

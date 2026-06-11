@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Elementor\Widgets;
+namespace TSCraft\Elementor\Widgets;
 
 /**
  * Nav Menu Elementor Widget
@@ -16,8 +16,8 @@ use Elementor\Group_Control_Typography;
 use Elementor\Icons_Manager;
 use Elementor\Plugin;
 use Elementor\Widget_Base;
-use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
-use SiteCraft\Elementor\Widgets\Nav_Menu\Sc_Menu_Walker;
+use TSCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
+use TSCraft\Elementor\Widgets\Nav_Menu\Sc_Menu_Walker;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
@@ -36,17 +36,17 @@ class Nav_Menu extends Widget_Base {
 
   // Widget categories
   public function get_categories() {
-    return ['tsc-hf'];
+    return ['tscraft-hf'];
   }
 
   // Styles dependencies
   public function get_style_depends() {
-    return ['tsc-frontend', 'sc-nav-menu'];
+    return ['tscraft-frontend', 'sc-nav-menu'];
   }
 
   // Scripts dependencies.
   public function get_script_depends() {
-    return ['tsc-frontend', 'sc-nav-menu'];
+    return ['tscraft-frontend', 'sc-nav-menu'];
   }
 
   protected function is_dynamic_content(): bool {
@@ -1303,8 +1303,8 @@ class Nav_Menu extends Widget_Base {
     }
 
     //include nav menu walker
-    if (!class_exists('SiteCraft\Elementor\Widgets\Nav_Menu\Sc_Menu_Walker')) {
-      include_once TSC_ELEMENTOR_PATH . 'Widgets/Nav_Menu/Sc_Menu_Walker.php';
+    if (!class_exists('TSCraft\Elementor\Widgets\Nav_Menu\Sc_Menu_Walker')) {
+      include_once TSCRAFT_ELEMENTOR_PATH . 'Widgets/Nav_Menu/Sc_Menu_Walker.php';
     }
 
     $close_button = '<button class="sc-menu-close" type="button">' . Icons_Manager::try_get_icon_html($settings['mobile_close'], ['aria-hidden' => 'true']) . '</button>';
@@ -1320,7 +1320,7 @@ class Nav_Menu extends Widget_Base {
       'menu_class'                  => 'sc-nav-menu-nav ' . 'menu-layout-' . $settings['menu_layout'],
       'submenu_indicator_icon'      => Icons_Manager::try_get_icon_html($settings['submenu_indicator'], ['aria-hidden' => 'true']),
       'innersubmenu_indicator_icon' => isset($settings['innersubmenu_indicator_icon']['library']) && $settings['innersubmenu_indicator_icon']['library'] != '' ? Icons_Manager::try_get_icon_html($settings['innersubmenu_indicator_icon'], ['aria-hidden' => 'true']) : Icons_Manager::try_get_icon_html($settings['submenu_indicator'], ['aria-hidden' => 'true']),
-      'walker'                      => (class_exists('SiteCraft\Elementor\Widgets\Nav_Menu\Sc_Menu_Walker') ? new Sc_Menu_Walker(['remove_span' => $remove_span]) : ''),
+      'walker'                      => (class_exists('TSCraft\Elementor\Widgets\Nav_Menu\Sc_Menu_Walker') ? new Sc_Menu_Walker(['remove_span' => $remove_span]) : ''),
     ];
 
     //necessary preloaded class for style breaking

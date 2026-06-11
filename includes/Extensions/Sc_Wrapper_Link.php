@@ -1,6 +1,6 @@
 <?php
 
-namespace SiteCraft\Extensions;
+namespace TSCraft\Extensions;
 
 /**
  * Wrapper Link Elementor Extension
