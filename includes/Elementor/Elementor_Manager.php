@@ -315,30 +315,14 @@ class Elementor_Manager {
    * Function library_styles
    */
   private static function get_library_styles() {
-    return [
-      'glightbox' => [
-        'handler' => 'glightbox',
-        'src'     => 'glightbox/glightbox.min.css',
-        'dep'     => [],
-        'version' => '3.2.0',
-        'media'   => 'all',
-      ],
-    ];
+    return [];
   }
 
   /**
    * Function library_scripts
    */
   private static function get_library_scripts() {
-    return [
-      'glightbox' => [
-        'handler' => 'glightbox',
-        'src'     => 'glightbox/glightbox.min.js',
-        'dep'     => [],
-        'version' => '3.2.0',
-        'arg'     => true,
-      ],
-    ];
+    return [];
   }
 
   /**
@@ -364,13 +348,6 @@ class Elementor_Manager {
         'handler' => 'sc-team',
         'src'     => 'widgets/team.min.css',
         'dep'     => [],
-        'version' => false,
-        'media'   => 'all',
-      ],
-      'video-popup'   => [
-        'handler' => 'sc-video-popup',
-        'src'     => 'widgets/video-popup.min.css',
-        'dep'     => ['glightbox'],
         'version' => false,
         'media'   => 'all',
       ],
@@ -428,13 +405,6 @@ class Elementor_Manager {
         'handler' => 'sc-image-gallery',
         'src'     => 'widgets/image-gallery.min.js',
         'dep'     => ['jquery', 'elementor-frontend'],
-        'version' => false,
-        'arg'     => true,
-      ],
-      'video-popup'   => [
-        'handler' => 'sc-video-popup',
-        'src'     => 'widgets/video-popup.min.js',
-        'dep'     => ['glightbox'],
         'version' => false,
         'arg'     => true,
       ],

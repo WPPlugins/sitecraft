@@ -4,7 +4,7 @@
  * Plugin Name: SiteCraft
  * Plugin URI:https://themeshala.com/sitecraft/
  * Description: Elementor Addons with Widgets & Extensions
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: ThemeShala
  * Author URI: https://themeshala.com
  * Text Domain: sitecraft
@@ -81,7 +81,7 @@ if (! tscraft_check_requirements()) {
 /**
  * Define plugin constants.
  */
-define('TSCRAFT_VERSION', '1.0.1');
+define('TSCRAFT_VERSION', '1.0.2');
 define('TSCRAFT_FILE', __FILE__);
 define('TSCRAFT_PATH', plugin_dir_path(TSCRAFT_FILE));
 define('TSCRAFT_URL', plugin_dir_url(TSCRAFT_FILE));

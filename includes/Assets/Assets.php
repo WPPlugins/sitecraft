@@ -83,7 +83,6 @@ class Assets {
         'isRTL'    => is_rtl(),
         'settings' => \TSCraft\tscraft_get_settings(),
         'isPro'    => \TSCraft\tscraft_is_pro_active(),
-        'libUrl' => TSCRAFT_LIB_URL,
       ]
     );
 

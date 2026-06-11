@@ -44,7 +44,6 @@ class ComposerStaticInit77403cb1a9a264d21d0698fa484f368e
         'TSCraft\\Elementor\\Widgets\\Social_Icons' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Social_Icons.php',
         'TSCraft\\Elementor\\Widgets\\Team' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Team.php',
         'TSCraft\\Elementor\\Widgets\\Testimonials_Grid' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Testimonials_Grid.php',
-        'TSCraft\\Elementor\\Widgets\\Video_Popup' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Video_Popup.php',
         'TSCraft\\Extensions\\Sc_Scroll_To_Top' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Scroll_To_Top.php',
         'TSCraft\\Extensions\\Sc_Wrapper_Link' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Wrapper_Link.php',
     );

@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 6.9
 Elementor tested up to: 4.0
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,9 +133,25 @@ Yes! SiteCraft Pro is coming with advanced features:
 4. **Widget Elements** – Collection of exclusive custom widgets.
 
 == Development ==
-Unminified source files are available in the /assets/src/ directory.
+Unminified source files for JavaScript and CSS are included in the /assets/src/ directory.
 
 == Changelog ==
+
+= 1.0.2 - 10/5/2026 =
+* Added: Theme Builder with support for Header, Footer, Archive, 404, Search, Single, and Block (shortcode) templates
+* Added: Dynamic Widgets
+  - Posts
+  - Post Title
+  - Post Excerpt
+  - Post Content
+  - Post Featured Image
+  - Post Comments
+  - Post Meta
+  - Post Pagination
+  - Social Share
+  - Archive Title
+  - Search Query
+  - Search No Result
 
 = 1.0.1 - 10/5/2026 =
 * Added: Custom CSS extension

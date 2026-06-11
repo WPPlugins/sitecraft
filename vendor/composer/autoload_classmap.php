@@ -29,7 +29,6 @@ return array(
     'TSCraft\\Elementor\\Widgets\\Social_Icons' => $baseDir . '/includes/Elementor/Widgets/Social_Icons.php',
     'TSCraft\\Elementor\\Widgets\\Team' => $baseDir . '/includes/Elementor/Widgets/Team.php',
     'TSCraft\\Elementor\\Widgets\\Testimonials_Grid' => $baseDir . '/includes/Elementor/Widgets/Testimonials_Grid.php',
-    'TSCraft\\Elementor\\Widgets\\Video_Popup' => $baseDir . '/includes/Elementor/Widgets/Video_Popup.php',
     'TSCraft\\Extensions\\Sc_Scroll_To_Top' => $baseDir . '/includes/Extensions/Sc_Scroll_To_Top.php',
     'TSCraft\\Extensions\\Sc_Wrapper_Link' => $baseDir . '/includes/Extensions/Sc_Wrapper_Link.php',
 );
