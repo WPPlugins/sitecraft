@@ -4,10 +4,10 @@ Author URI: https://themeshala.com/
 Plugin URI: https://wordpress.org/plugins/sitecraft/
 Tags: elementor, elementor addons, elementor widgets, page builder, gsap
 Requires at least: 6.0
-Tested up to: 7.0
-Elementor tested up to: 4.1
+Tested up to: 7.2
+Elementor tested up to: 4.4
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,8 @@ SiteCraft offers a comprehensive collection of Elementor widgets:
 - **[Post Comments](https://sitecraft.themeshala.com/docs/post-comments/)** – Built-in comments and reply support
 - **[Post Meta](https://sitecraft.themeshala.com/docs/post-meta/)** – Author, date, categories, and metadata
 - **[Post Pagination](https://sitecraft.themeshala.com/docs/post-pagination/)** – Previous and next post navigation
+- **[Breadcrumbs](https://sitecraft.themeshala.com/docs/breadcrumbs/)** – Breadcrumb trail with Yoast SEO and Rank Math support
+- **[Author Box](https://sitecraft.themeshala.com/docs/author-box/)** – Author avatar, name, biography and links
 - **[Social Share](https://sitecraft.themeshala.com/docs/social-share/)** – Share current posts easily
 - **[Archive Title](https://sitecraft.themeshala.com/docs/archive-title/)** – Dynamic archive titles
 - **[Search Form](https://sitecraft.themeshala.com/docs/search-form/)** – Add search anywhere
@@ -164,6 +166,13 @@ Production assets are generated from the source files during the build process.
 
 == Changelog ==
 
+= 1.1.0 - 12/6/2026 =
+* New: Breadcrumbs widget (supports Yoast SEO and Rank Math breadcrumbs)
+* New: Author Box widget
+* Update: Frontend colors and fonts now follow Elementor Global Colors and Global Fonts
+* Update: Tested up to WordPress 7.2 and Elementor 4.4
+* Fixed: Counter widget title color variable
+
 = 1.0.5 - 10/6/2026 =
 * Update: Speed Optimized
 * Fixed: Minor CSS Issues
@@ -190,6 +199,8 @@ Production assets are generated from the source files during the build process.
   - Post Comments
   - Post Meta
   - Post Pagination
+  - Breadcrumbs
+  - Author Box
   - Social Share
   - Archive Title
   - Search Query

@@ -18,6 +18,8 @@ return array(
     'SiteCraft\\Elementor\\Traits\\Widget_Base' => $baseDir . '/includes/Elementor/Traits/Widget_Base.php',
     'SiteCraft\\Elementor\\Widgets\\Advanced_Accordion' => $baseDir . '/includes/Elementor/Widgets/Advanced_Accordion.php',
     'SiteCraft\\Elementor\\Widgets\\Archive_Title' => $baseDir . '/includes/Elementor/Widgets/Archive_Title.php',
+    'SiteCraft\\Elementor\\Widgets\\Author_Box' => $baseDir . '/includes/Elementor/Widgets/Author_Box.php',
+    'SiteCraft\\Elementor\\Widgets\\Breadcrumbs' => $baseDir . '/includes/Elementor/Widgets/Breadcrumbs.php',
     'SiteCraft\\Elementor\\Widgets\\Button' => $baseDir . '/includes/Elementor/Widgets/Button.php',
     'SiteCraft\\Elementor\\Widgets\\Contact_Form_7' => $baseDir . '/includes/Elementor/Widgets/Contact_Form_7.php',
     'SiteCraft\\Elementor\\Widgets\\Countdown' => $baseDir . '/includes/Elementor/Widgets/Countdown.php',

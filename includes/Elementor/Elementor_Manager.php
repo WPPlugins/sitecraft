@@ -374,6 +374,20 @@ class Elementor_Manager {
         'version' => false,
         'media'   => 'all',
       ],
+      'breadcrumbs'         => [
+        'handler' => 'sc-breadcrumbs',
+        'src'     => 'widgets/breadcrumbs.min.css',
+        'dep'     => [],
+        'version' => false,
+        'media'   => 'all',
+      ],
+      'author-box'         => [
+        'handler' => 'sc-author-box',
+        'src'     => 'widgets/author-box.min.css',
+        'dep'     => [],
+        'version' => false,
+        'media'   => 'all',
+      ],
       'social-share'         => [
         'handler' => 'sc-socials-share',
         'src'     => 'widgets/social-share.min.css',

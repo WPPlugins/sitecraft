@@ -33,6 +33,8 @@ class ComposerStaticInit77403cb1a9a264d21d0698fa484f368e
         'SiteCraft\\Elementor\\Traits\\Widget_Base' => __DIR__ . '/../..' . '/includes/Elementor/Traits/Widget_Base.php',
         'SiteCraft\\Elementor\\Widgets\\Advanced_Accordion' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Advanced_Accordion.php',
         'SiteCraft\\Elementor\\Widgets\\Archive_Title' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Archive_Title.php',
+        'SiteCraft\\Elementor\\Widgets\\Author_Box' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Author_Box.php',
+        'SiteCraft\\Elementor\\Widgets\\Breadcrumbs' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Breadcrumbs.php',
         'SiteCraft\\Elementor\\Widgets\\Button' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Button.php',
         'SiteCraft\\Elementor\\Widgets\\Contact_Form_7' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Contact_Form_7.php',
         'SiteCraft\\Elementor\\Widgets\\Countdown' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Countdown.php',
