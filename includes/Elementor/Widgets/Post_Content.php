@@ -601,6 +601,53 @@ class Post_Content extends Widget_Base {
   }
 
   /**
+   * Print the current post's content the way the theme would: the Elementor
+   * design if it has one, otherwise the content run through `the_content`.
+   */
+  protected function print_post_content() {
+    // Posts being printed right now, to stop a post that contains itself.
+    static $printing = [];
+
+    $post = get_post();
+
+    if (!$post || isset($printing[$post->ID])) {
+      return;
+    }
+
+    if (post_password_required($post)) {
+      echo get_the_password_form($post); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core form markup.
+      return;
+    }
+
+    $printing[$post->ID] = true;
+
+    $editor       = Plugin::$instance->editor;
+    $is_edit_mode = $editor->is_edit_mode();
+    $editor->set_edit_mode(false);
+
+    $content = Plugin::$instance->frontend->get_builder_content($post->ID, true);
+
+    $editor->set_edit_mode($is_edit_mode);
+
+    echo '<div class="sc-post-content">';
+
+    if (!empty($content)) {
+      echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML rendered by Elementor.
+    } else {
+      Plugin::$instance->frontend->remove_content_filter();
+      setup_postdata($post);
+      // Same output as the_content() in a theme template.
+      echo str_replace(']]>', ']]&gt;', apply_filters('the_content', get_the_content())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+      wp_link_pages();
+      Plugin::$instance->frontend->add_content_filter();
+    }
+
+    echo '</div>';
+
+    unset($printing[$post->ID]);
+  }
+
+  /**
    * Render widget output.
    */
   protected function render_widget() {
@@ -609,19 +656,7 @@ class Post_Content extends Widget_Base {
     $this->switch_post();
 
     try {
-      $post_id = get_the_id();
-
-      if (empty($post_id)) {
-        return;
-      }
-
-      $content = get_the_content($post_id);
-
-      if (empty($content)) {
-        return;
-      }
-
-      echo '<div class="sc-post-content">' . wp_kses_post($content) . '</div>';
+      $this->print_post_content();
     } finally {
       Plugin::$instance->db->restore_current_post();
     }

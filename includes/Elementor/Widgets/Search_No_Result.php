@@ -112,6 +112,7 @@ class Search_No_Result extends Widget_Base {
       [
         'label'     => __('Dynamic Text Format', 'sitecraft'),
         'type'      => Controls_Manager::TEXT,
+        /* translators: %s: search term */
         'default'   => __('No results for "%s"', 'sitecraft'),
         'condition' => [
           'dynamic_query_text' => 'yes',
@@ -396,9 +397,9 @@ class Search_No_Result extends Widget_Base {
     );
 ?>
 
-    <div <?php echo $this->get_render_attribute_string('wrapper'); ?>>
+    <div <?php echo $this->get_render_attribute_string('wrapper'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Elementor. ?>>
 
-      <?php echo $title_html; ?>
+      <?php echo $title_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above. ?>
 
       <div class="sc-search-desc">
         <?php echo wp_kses_post($this->parse_text_editor($settings['search_content'])); ?>

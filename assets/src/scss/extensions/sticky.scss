@@ -1,0 +1,68 @@
+// SiteCraft Sticky. The doubled class beats Elementor's own position rules.
+.sc-sticky {
+	transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sc-sticky-placeholder {
+	display: none;
+	width: 100%;
+	flex-shrink: 0;
+	overflow-anchor: none;
+}
+
+.sc-sticky.sc-sticky-column {
+	position: sticky !important;
+	z-index: var(--z-index, 99);
+}
+
+.sc-sticky.sc-sticky-column-top {
+	align-self: flex-start;
+}
+
+.sc-sticky.sc-sticky-column-bottom {
+	align-self: flex-end;
+}
+
+.sc-sticky.sc-sticky-transparent {
+	position: absolute !important;
+	left: 0 !important;
+	width: 100% !important;
+	z-index: var(--z-index, 99);
+}
+
+.sc-sticky.sc-sticky-fixed {
+	position: fixed !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	z-index: var(--z-index, 99);
+}
+
+.sc-sticky.sc-sticky-smooth {
+	transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sc-sticky.sc-sticky-hidden {
+	transform: translateY(-150%);
+	pointer-events: none;
+}
+
+.sc-sticky.sc-sticky-enter {
+	animation: sc-sticky-enter 0.3s ease;
+}
+
+@keyframes sc-sticky-enter {
+	from {
+		transform: translateY(-100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-sticky,
+	.sc-sticky.sc-sticky-smooth {
+		transition: none;
+	}
+
+	.sc-sticky.sc-sticky-enter {
+		animation: none;
+	}
+}

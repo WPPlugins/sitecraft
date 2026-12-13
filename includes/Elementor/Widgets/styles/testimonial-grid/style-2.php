@@ -1,11 +1,14 @@
 <?php
 
 use Elementor\Group_Control_Image_Size;
+use Elementor\Utils;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
   exit;
 }
+
+$settings = $this->get_settings_for_display();
 
 $sc_items = $settings['sc_testimonial_list'] ?? [];
 
@@ -51,7 +54,7 @@ $this->add_render_attribute('name_args', 'class', 'name');
               <!-- name -->
               <?php if (!empty($sc_item['sc_name'])): printf(
                   '<%1$s %2$s>%3$s</%1$s>',
-                  tag_escape($settings['sc_tag']),
+                  tag_escape(Utils::validate_html_tag($settings['sc_tag'] ?? 'h5')),
                   $this->get_render_attribute_string('name_args'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by Elementor get_render_attribute_string().
                   wp_kses_post($sc_item['sc_name'])
                 );

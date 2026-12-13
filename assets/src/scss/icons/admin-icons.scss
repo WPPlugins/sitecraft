@@ -1,0 +1,230 @@
+@font-face {
+	font-family: "sc-icon";
+	src: url("../../fonts/admin-icons/sc-icon.eot?gjk5i8");
+	src:
+		url("../../fonts/admin-icons/sc-icon.eot?gjk5i8#iefix") format("embedded-opentype"),
+		url("../../fonts/admin-icons/sc-icon.ttf?gjk5i8") format("truetype"),
+		url("../../fonts/admin-icons/sc-icon.woff?gjk5i8") format("woff"),
+		url("../../fonts/admin-icons/sc-icon.svg?gjk5i8#sc-icon") format("svg");
+	font-weight: normal;
+	font-style: normal;
+	font-display: block;
+}
+
+[class^="sci-"],
+[class*=" sci-"] {
+	/* use !important to prevent issues with browser extensions that change fonts */
+	font-family: "sc-icon" !important;
+	speak: never;
+	font-style: normal;
+	font-weight: normal;
+	font-variant: normal;
+	text-transform: none;
+	line-height: 1;
+
+	/* Better Font Rendering =========== */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.sci-archive-title:before {
+	content: "\e937";
+}
+.sci-featured-image:before {
+	content: "\e938";
+}
+.sci-post-comments:before {
+	content: "\e939";
+}
+.sci-post-content:before {
+	content: "\e93a";
+}
+.sci-post-excerpt:before {
+	content: "\e93b";
+}
+.sci-post-meta:before {
+	content: "\e93c";
+}
+.sci-post-pagination:before {
+	content: "\e93d";
+}
+.sci-post-title:before {
+	content: "\e93e";
+}
+.sci-search-form:before {
+	content: "\e93f";
+}
+.sci-search-no-result:before {
+	content: "\e940";
+}
+.sci-search-query:before {
+	content: "\e941";
+}
+.sci-social-share:before {
+	content: "\e942";
+}
+.sci-sc:before {
+	content: "\e936";
+}
+.sci-alert:before {
+	content: "\e92c";
+}
+.sci-circle-check:before {
+	content: "\e92d";
+}
+.sci-down-up:before {
+	content: "\e92e";
+}
+.sci-export:before {
+	content: "\e92f";
+}
+.sci-file-up:before {
+	content: "\e930";
+}
+.sci-import:before {
+	content: "\e931";
+}
+.sci-life-buoy:before {
+	content: "\e932";
+}
+.sci-rocket:before {
+	content: "\e933";
+}
+.sci-rotate:before {
+	content: "\e934";
+}
+.sci-video:before {
+	content: "\e935";
+}
+.sci-template:before {
+	content: "\e92b";
+}
+.sci-custom-icons:before {
+	content: "\e922";
+}
+.sci-download:before {
+	content: "\e923";
+}
+.sci-save:before {
+	content: "\e924";
+}
+.sci-square-arrow-out-up-right:before {
+	content: "\e925";
+}
+.sci-theme-builder:before {
+	content: "\e926";
+}
+.sci-upload:before {
+	content: "\e927";
+}
+.sci-code-snippet:before {
+	content: "\e928";
+}
+.sci-cpt-builder:before {
+	content: "\e929";
+}
+.sci-custom-fonts:before {
+	content: "\e92a";
+}
+.sci-countdown:before {
+	content: "\e907";
+}
+.sci-counter:before {
+	content: "\e908";
+}
+.sci-custom-css:before {
+	content: "\e909";
+}
+.sci-form:before {
+	content: "\e90a";
+}
+.sci-heading:before {
+	content: "\e90b";
+}
+.sci-image-gallery:before {
+	content: "\e90c";
+}
+.sci-info:before {
+	content: "\e90d";
+}
+.sci-link:before {
+	content: "\e90e";
+}
+.sci-nav-menu:before {
+	content: "\e90f";
+}
+.sci-paragraph:before {
+	content: "\e910";
+}
+.sci-post-grid:before {
+	content: "\e911";
+}
+.sci-pro:before {
+	content: "\e912";
+}
+.sci-progress-bar:before {
+	content: "\e913";
+}
+.sci-scroll-to-top:before {
+	content: "\e914";
+}
+.sci-search:before {
+	content: "\e915";
+}
+.sci-site-logo:before {
+	content: "\e916";
+}
+.sci-social-icons:before {
+	content: "\e917";
+}
+.sci-tabs:before {
+	content: "\e918";
+}
+.sci-team:before {
+	content: "\e919";
+}
+.sci-team-slider:before {
+	content: "\e91a";
+}
+.sci-testimonial:before {
+	content: "\e91b";
+}
+.sci-testimonial-slider:before {
+	content: "\e91c";
+}
+.sci-upcoming:before {
+	content: "\e91d";
+}
+.sci-video-popup:before {
+	content: "\e91e";
+}
+.sci-accordion:before {
+	content: "\e91f";
+}
+.sci-animated-heading:before {
+	content: "\e920";
+}
+.sci-button:before {
+	content: "\e921";
+}
+.sci-sparkles:before {
+	content: "\e906";
+}
+.sci-arrow-up-right:before {
+	content: "\e900";
+}
+.sci-dashboard:before {
+	content: "\e901";
+}
+.sci-extensions:before {
+	content: "\e902";
+}
+.sci-integrations:before {
+	content: "\e903";
+}
+.sci-settings:before {
+	content: "\e904";
+}
+.sci-widgets:before {
+	content: "\e905";
+}

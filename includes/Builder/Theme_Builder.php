@@ -91,6 +91,12 @@ class Theme_Builder {
     add_filter('template_include', [$this, 'load_template'], 20);
     add_filter('body_class', [$this, 'add_body_classes']);
 
+    // Templates are not public pages: hide them from visitors, sitemaps and REST
+    add_action('template_redirect', [$this, 'block_public_template_view'], 1);
+    add_filter('wp_sitemaps_post_types', [$this, 'exclude_from_sitemap']);
+    add_filter('wpseo_sitemap_exclude_post_type', [$this, 'exclude_from_yoast_sitemap'], 10, 2);
+    add_filter('rest_pre_dispatch', [$this, 'restrict_rest_access'], 10, 3);
+
     // Header & Footer overrides
     add_action('get_header', [$this, 'override_header']);
     add_action('get_footer', [$this, 'override_footer']);
@@ -265,7 +271,9 @@ class Theme_Builder {
         $locations[$post_type->name] = [
           'label' => $post_type->label,
           'value' => [
+            /* translators: %s: post type name */
             $post_type->name . '_archive'  => sprintf(esc_html__('%s Archive', 'sitecraft'), $post_type->label),
+            /* translators: %s: post type name */
             $post_type->name . '_singular' => sprintf(esc_html__('%s Singular', 'sitecraft'), $post_type->label),
           ],
         ];
@@ -315,6 +323,7 @@ class Theme_Builder {
         $locations[$post_type->name] = [
           'label' => $post_type->label,
           'value' => [
+            /* translators: %s: post type name */
             $post_type->name . '_archive' => sprintf(esc_html__('%s Archive', 'sitecraft'), $post_type->label),
           ],
         ];
@@ -353,6 +362,7 @@ class Theme_Builder {
         $locations[$post_type->name] = [
           'label' => $post_type->label,
           'value' => [
+            /* translators: %s: post type name */
             $post_type->name . '_singular' => sprintf(esc_html__('%s Singular', 'sitecraft'), $post_type->label),
           ],
         ];
@@ -568,7 +578,9 @@ class Theme_Builder {
     $post_type_obj = get_post_type_object($post_type);
     if ($post_type_obj) {
       return $type === 'archive'
+        /* translators: %s: post type name */
         ? sprintf(esc_html__('%s Archive', 'sitecraft'), $post_type_obj->label)
+        /* translators: %s: post type name */
         : sprintf(esc_html__('%s Singular', 'sitecraft'), $post_type_obj->label);
     }
 
@@ -585,7 +597,7 @@ class Theme_Builder {
    * Load custom template file
    */
   public function load_template($template) {
-    if (is_embed()) {
+    if (is_embed() || $this->is_elementor_preview()) {
       return $template;
     }
 
@@ -596,6 +608,68 @@ class Theme_Builder {
     }
 
     return $template;
+  }
+
+  /**
+   * Whether the Elementor editor is previewing the current page. Its own
+   * template must load then, or the editor cannot find the content area.
+   */
+  private function is_elementor_preview() {
+    return class_exists('\Elementor\Plugin')
+      && ElementorPlugin::instance()->preview->is_preview_mode();
+  }
+
+  /**
+   * Whether the Theme Builder is switched on in settings
+   */
+  private function is_enabled() {
+    return (bool) \SiteCraft\sitecraft_is_advanced_enabled('enable_theme_builder');
+  }
+
+  /**
+   * Show a 404 to visitors who open a template by its own URL
+   */
+  public function block_public_template_view() {
+    if (!is_singular(self::POST_TYPE) || current_user_can('edit_theme_options')) {
+      return;
+    }
+
+    global $wp_query;
+    $wp_query->set_404();
+    status_header(404);
+    nocache_headers();
+  }
+
+  /**
+   * Keep templates out of the WordPress sitemap
+   */
+  public function exclude_from_sitemap($post_types) {
+    unset($post_types[self::POST_TYPE]);
+    return $post_types;
+  }
+
+  /**
+   * Keep templates out of the Yoast sitemap
+   */
+  public function exclude_from_yoast_sitemap($excluded, $post_type) {
+    return self::POST_TYPE === $post_type ? true : $excluded;
+  }
+
+  /**
+   * Only theme editors may read templates over the REST API
+   */
+  public function restrict_rest_access($result, $server, $request) {
+    $route = '/wp/v2/' . self::POST_TYPE;
+
+    if (0 !== strpos($request->get_route(), $route) || current_user_can('edit_theme_options')) {
+      return $result;
+    }
+
+    return new \WP_Error(
+      'sitecraft_rest_forbidden',
+      esc_html__('Sorry, you are not allowed to view templates.', 'sitecraft'),
+      ['status' => rest_authorization_required_code()]
+    );
   }
 
   /**
@@ -625,10 +699,17 @@ class Theme_Builder {
    * Get active template ID based on conditions
    */
   public function get_active_template_id($type) {
+    if (!$this->is_enabled()) {
+      return false;
+    }
+
+    // Newest first, so the newest template wins a tie.
     $templates = get_posts([
       'post_type'      => self::POST_TYPE,
       'fields'         => 'ids',
       'posts_per_page' => -1,
+      'orderby'        => 'date',
+      'order'          => 'DESC',
       'meta_query'     => [
         [
           'key'   => self::META_TYPE,
@@ -637,46 +718,83 @@ class Theme_Builder {
       ],
     ]);
 
+    $best_id    = false;
+    $best_score = 0;
+
     foreach ($templates as $template_id) {
       $conditions_json = get_post_meta($template_id, self::META_CONDITIONS, true);
       if (empty($conditions_json)) {
         continue;
       }
 
-      $conditions = json_decode($conditions_json, true);
-      if (!$this->conditions_match($conditions)) {
-        continue;
+      $score = $this->get_conditions_score(json_decode($conditions_json, true));
+      if ($score > $best_score) {
+        $best_id    = $template_id;
+        $best_score = $score;
       }
-
-      return $template_id;
     }
 
-    return false;
+    return $best_id;
   }
 
   /**
-   * Check if conditions match current page
+   * Score how specifically the conditions match the current page.
+   * 0 means they do not match; a higher number beats a lower one.
    */
-  private function conditions_match($conditions) {
+  private function get_conditions_score($conditions) {
+    if (!is_array($conditions)) {
+      return 0;
+    }
+
     // Check exclusions first
     foreach ($conditions as $condition) {
       if (isset($condition['type']) && $condition['type'] === 'exclude') {
         if ($this->check_condition_match($condition)) {
-          return false;
+          return 0;
         }
       }
     }
 
-    // Check inclusions
+    // Keep the most specific matching inclusion
+    $score = 0;
     foreach ($conditions as $condition) {
       if (!isset($condition['type']) || $condition['type'] === 'include') {
         if ($this->check_condition_match($condition)) {
-          return true;
+          $location = isset($condition['location']) ? $condition['location'] : '';
+          $score = max($score, $this->get_location_score($location));
         }
       }
     }
 
-    return false;
+    return $score;
+  }
+
+  /**
+   * Specificity of a condition location
+   */
+  private function get_location_score($location) {
+    switch ($location) {
+      case 'specific_posts':
+        return 100;
+      case 'specific_terms':
+        return 90;
+      case '404':
+      case 'search':
+      case 'front':
+      case 'blog':
+      case 'date':
+      case 'author':
+      case 'product_archive':
+        return 80;
+      case 'singulars':
+      case 'archives':
+        return 40;
+      case 'global':
+        return 10;
+      default:
+        // All pages, or one post type's archive or single.
+        return 60;
+    }
   }
 
   /**
@@ -823,6 +941,7 @@ class Theme_Builder {
   public function render_header() {
     $template_id = $this->get_active_template_id('header');
     if ($template_id) {
+      // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML rendered by Elementor.
       echo self::render_template_content($template_id);
     }
   }
@@ -833,6 +952,7 @@ class Theme_Builder {
   public function render_footer() {
     $template_id = $this->get_active_template_id('footer');
     if ($template_id) {
+      // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML rendered by Elementor.
       echo self::render_template_content($template_id);
     }
   }
@@ -843,6 +963,7 @@ class Theme_Builder {
   public function render_archive() {
     $template_id = $this->get_active_template_id('archive');
     if ($template_id) {
+      // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML rendered by Elementor.
       echo self::render_template_content($template_id);
     }
   }
@@ -853,6 +974,7 @@ class Theme_Builder {
   public function render_single() {
     $template_id = $this->get_active_template_id('single');
     if ($template_id) {
+      // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML rendered by Elementor.
       echo self::render_template_content($template_id);
     }
   }
@@ -886,12 +1008,12 @@ class Theme_Builder {
     $atts = shortcode_atts(['id' => ''], $atts, 'sitecraft_block');
     $block_id = intval($atts['id']);
 
-    if (!$block_id) {
+    if (!$block_id || !$this->is_enabled()) {
       return '';
     }
 
     $post = get_post($block_id);
-    if (!$post || $post->post_type !== self::POST_TYPE) {
+    if (!$post || $post->post_type !== self::POST_TYPE || 'publish' !== $post->post_status || post_password_required($post)) {
       return '';
     }
 
@@ -904,7 +1026,7 @@ class Theme_Builder {
     $conditions_json = get_post_meta($block_id, self::META_CONDITIONS, true);
     if (!empty($conditions_json)) {
       $conditions = json_decode($conditions_json, true);
-      if (!$this->conditions_match($conditions)) {
+      if (!$this->get_conditions_score($conditions)) {
         return '';
       }
     }

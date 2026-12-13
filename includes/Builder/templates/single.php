@@ -15,7 +15,12 @@ if (!defined('ABSPATH')) {
 get_header(); ?>
 
 <div class="full-width sc-single-content">
-  <?php do_action('sc_single_content'); ?>
+  <?php
+  while (have_posts()) {
+    the_post();
+    do_action('sc_single_content');
+  }
+  ?>
 </div>
 
 <?php get_footer();

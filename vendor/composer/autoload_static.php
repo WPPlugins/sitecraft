@@ -64,7 +64,15 @@ class ComposerStaticInit77403cb1a9a264d21d0698fa484f368e
         'SiteCraft\\Elementor\\Widgets\\Video_Popup' => __DIR__ . '/../..' . '/includes/Elementor/Widgets/Video_Popup.php',
         'SiteCraft\\Extensions\\Sc_Custom_Css' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Custom_Css.php',
         'SiteCraft\\Extensions\\Sc_Scroll_To_Top' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Scroll_To_Top.php',
+        'SiteCraft\\Extensions\\Sc_Sticky' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Sticky.php',
         'SiteCraft\\Extensions\\Sc_Wrapper_Link' => __DIR__ . '/../..' . '/includes/Extensions/Sc_Wrapper_Link.php',
+        'SiteCraft\\Template_Library\\Cache' => __DIR__ . '/../..' . '/includes/Template_Library/Cache.php',
+        'SiteCraft\\Template_Library\\Importer' => __DIR__ . '/../..' . '/includes/Template_Library/Importer.php',
+        'SiteCraft\\Template_Library\\License' => __DIR__ . '/../..' . '/includes/Template_Library/License.php',
+        'SiteCraft\\Template_Library\\Mock_Preview' => __DIR__ . '/../..' . '/includes/Template_Library/Mock_Preview.php',
+        'SiteCraft\\Template_Library\\Rest_Controller' => __DIR__ . '/../..' . '/includes/Template_Library/Rest_Controller.php',
+        'SiteCraft\\Template_Library\\Server_Client' => __DIR__ . '/../..' . '/includes/Template_Library/Server_Client.php',
+        'SiteCraft\\Template_Library\\Template_Library' => __DIR__ . '/../..' . '/includes/Template_Library/Template_Library.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

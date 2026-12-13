@@ -1,0 +1,173 @@
+.sc_counter {
+	gap: 20px;
+	display: flex;
+	flex-direction: column;
+
+	.count {
+		display: inline-flex;
+		align-items: center;
+		line-height: 1;
+		font-size: 36px;
+		font-weight: 600;
+		color: var(--sc-color-el-title);
+	}
+
+	.title {
+		margin: 0;
+	}
+
+	.separator {
+		background-color: var(--sc-color-el-text);
+	}
+}
+.sc-position-row {
+	.count,
+	.title {
+		align-self: center;
+	}
+
+	.separator {
+		height: auto;
+		width: 1px;
+	}
+}
+.sc-position-column {
+	.separator {
+		height: 1px;
+		width: 100%;
+	}
+}
+
+@media (min-width: -1) {
+	.sc-widescreen-position-row {
+		.count,
+		.title {
+			align-self: center;
+		}
+		.separator {
+			height: auto;
+			width: 1px;
+		}
+	}
+
+	.sc-widescreen-position-column {
+		.count,
+		.title {
+			align-self: auto;
+		}
+		.separator {
+			height: 1px;
+			width: 100%;
+		}
+	}
+}
+@media (max-width: -1) {
+	.sc-laptop-position-row {
+		.count,
+		.title {
+			align-self: center;
+		}
+		.separator {
+			height: auto;
+			width: 1px;
+		}
+	}
+	.sc-laptop-position-column {
+		.count,
+		.title {
+			align-self: auto;
+		}
+		.separator {
+			height: 1px;
+			width: 100%;
+		}
+	}
+}
+@media (max-width: -1) {
+	.sc-tablet_extra-position-row {
+		.count,
+		.title {
+			align-self: center;
+		}
+		.separator {
+			height: auto;
+			width: 1px;
+		}
+	}
+	.sc-tablet_extra-position-column {
+		.count,
+		.title {
+			align-self: auto;
+		}
+		.separator {
+			height: 1px;
+			width: 100%;
+		}
+	}
+}
+@media (max-width: 1024px) {
+	.sc-tablet-position-row {
+		.count,
+		.title {
+			align-self: center;
+		}
+		.separator {
+			height: auto;
+			width: 1px;
+		}
+	}
+	.sc-tablet-position-column {
+		.count,
+		.title {
+			align-self: auto;
+		}
+		.separator {
+			height: 1px;
+			width: 100%;
+		}
+	}
+}
+@media (max-width: -1) {
+	.sc-mobile_extra-position-row {
+		.count,
+		.title {
+			align-self: center;
+		}
+		.separator {
+			height: auto;
+			width: 1px;
+		}
+	}
+	.sc-mobile_extra-position-column {
+		.count,
+		.title {
+			align-self: auto;
+		}
+		.separator {
+			height: 1px;
+			width: 100%;
+		}
+	}
+}
+@media (max-width: 767px) {
+	.sc-mobile-position-row {
+		.count,
+		.title {
+			align-self: center;
+		}
+		.separator {
+			height: auto;
+			width: 1px;
+		}
+	}
+	.sc-mobile-position-column {
+		.count,
+		.title {
+			align-self: auto;
+		}
+		.separator {
+			height: 1px;
+			width: 100%;
+		}
+	}
+}

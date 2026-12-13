@@ -57,7 +57,6 @@ class Breadcrumbs extends Widget_Base {
       'label'     => esc_html__('Home Label', 'sitecraft'),
       'type'      => Controls_Manager::TEXT,
       'default'   => esc_html__('Home', 'sitecraft'),
-      'condition' => ['source' => 'native'],
     ]);
 
     $this->add_control('separator_type', [
@@ -71,7 +70,6 @@ class Breadcrumbs extends Widget_Base {
         'pipe'  => '|',
         'dot'   => '•',
       ],
-      'condition' => ['source' => 'native'],
     ]);
 
     $this->add_control('show_current', [
@@ -79,7 +77,6 @@ class Breadcrumbs extends Widget_Base {
       'type'         => Controls_Manager::SWITCHER,
       'return_value' => 'yes',
       'default'      => 'yes',
-      'condition'    => ['source' => 'native'],
     ]);
 
     $this->add_control('show_category', [
@@ -87,7 +84,6 @@ class Breadcrumbs extends Widget_Base {
       'type'         => Controls_Manager::SWITCHER,
       'return_value' => 'yes',
       'default'      => 'yes',
-      'condition'    => ['source' => 'native'],
     ]);
 
     $this->add_responsive_control('align', [

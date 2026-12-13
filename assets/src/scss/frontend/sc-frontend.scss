@@ -1,0 +1,768 @@
+// Frontend - Minimal Required Styles
+// Colors & typography come from the Elementor Site Settings (Global Colors / Global Fonts).
+// Declared on :root and body because Elementor defines --e-global-* on the kit class (body).
+// Fallbacks are only used when the Elementor kit CSS is not loaded.
+:root,
+body {
+	// Fixed neutrals
+	--sc-color-el-white: #ffffff;
+	--sc-color-el-black: #000000;
+
+	// Elementor Global Colors
+	--sc-color-el-primary: var(--e-global-color-primary, #6a1fea);
+	--sc-color-el-title: var(--e-global-color-secondary, #0f1524);
+	--sc-color-el-text: var(--e-global-color-text, #6e7191);
+	// Static fallbacks for browsers without color-mix() (see @supports below).
+	--sc-color-el-primary-hover: rgba(106, 31, 234, 0.9);
+	--sc-color-el-bg: #ececfb;
+	--sc-color-el-bg-2: #f5f7fa;
+	--sc-color-el-border: #dcdfe5;
+
+	// Elementor Global Fonts
+	--sc-font-heading: var(--e-global-typography-primary-font-family, inherit);
+	--sc-font-body: var(--e-global-typography-text-font-family, inherit);
+}
+
+// Derived from the global colors so they follow the active palette.
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	:root,
+	body {
+		--sc-color-el-primary-hover: color-mix(in srgb, var(--sc-color-el-primary) 85%, #000000);
+		--sc-color-el-bg: color-mix(in srgb, var(--sc-color-el-primary) 10%, #ffffff);
+		--sc-color-el-bg-2: color-mix(in srgb, var(--sc-color-el-text) 6%, #ffffff);
+		--sc-color-el-border: color-mix(in srgb, var(--sc-color-el-text) 22%, #ffffff);
+	}
+}
+
+.sc-heading,
+.sc-title,
+.default-search-title {
+	margin-top: 0;
+	margin-bottom: 15px;
+	line-height: 1.2;
+	font-weight: 600;
+	font-family: var(--sc-font-heading);
+	color: var(--sc-color-el-title);
+
+	.highlight {
+		color: var(--sc-color-el-primary);
+	}
+}
+
+.sc-use-gradient {
+	display: inline-block;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-image: linear-gradient(0deg, var(--sc-color-el-title) 0%, var(--sc-color-el-primary) 100%);
+
+	a {
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-image: linear-gradient(0deg, var(--sc-color-el-title) 0%, var(--sc-color-el-primary) 100%);
+	}
+}
+
+.elementor {
+	.sc-heading,
+	.sc-title {
+		a {
+			color: inherit;
+			transition: all 0.3s ease-in-out 0s;
+
+			&:hover {
+				color: var(--sc-color-el-primary);
+			}
+		}
+	}
+	.sc-paragraph {
+		a {
+			color: var(--sc-color-el-primary);
+
+			&:hover {
+				color: var(--sc-color-el-text);
+			}
+		}
+	}
+}
+
+.sc-paragraph {
+	font-family: var(--sc-font-body);
+	color: var(--sc-color-el-text);
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		margin-top: 0;
+		margin-bottom: 15px;
+		font-weight: 600;
+		color: var(--sc-color-el-title);
+	}
+
+	a {
+		color: var(--sc-color-el-primary);
+		transition: all 0.3s ease-in-out 0s;
+	}
+
+	p,
+	ul,
+	ol {
+		margin-bottom: 15px;
+	}
+
+	ul,
+	ol {
+		padding-left: 20px;
+
+		ul,
+		ol {
+			margin: 0;
+		}
+	}
+}
+
+.sc-f-image-wrapper {
+	line-height: 1;
+}
+
+/* Elementor Widget CSS */
+.elementor-clickable {
+	display: inline-flex;
+}
+
+.sc {
+	&-notice {
+		background-color: var(--e-a-bg-primary);
+		border-end-end-radius: 3px;
+		border-end-start-radius: 0;
+		border-inline-start: 3px solid var(--e-a-color-primary);
+		border-start-end-radius: 3px;
+		border-start-start-radius: 0;
+		font-style: italic;
+		line-height: 1.5;
+		padding: 15px;
+		position: relative;
+		text-align: start;
+
+		&.info {
+			background: var(--e-a-bg-info);
+			border-color: var(--e-a-color-info);
+		}
+		&.success {
+			background: var(--e-a-bg-success);
+			border-color: var(--e-a-color-success);
+		}
+		&.warning {
+			background: var(--e-a-bg-warning);
+			border-inline-start: 3px solid var(--e-a-color-warning);
+		}
+		&.danger {
+			background: var(--e-a-bg-danger);
+			border-color: var(--e-a-color-danger);
+		}
+	}
+
+	&_socials {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+
+		> li {
+			display: inline-flex;
+			line-height: 1;
+
+			> .social {
+				position: relative;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 30px;
+				height: 30px;
+				border: 1px solid var(--sc-color-el-border);
+				border-radius: 50%;
+				font-size: 14px;
+				line-height: 1;
+				color: var(--sc-color-el-title);
+				z-index: 1;
+				overflow: hidden;
+				i,
+				svg {
+					text-shadow: -40px 0 0;
+					transition: all 0.5s;
+				}
+				svg {
+					max-width: 16px;
+					height: auto;
+				}
+
+				&::before {
+					content: "";
+					position: absolute;
+					width: 101%;
+					height: 101%;
+					left: 0;
+					right: 0;
+					transform: scale(0);
+					transform-origin: center;
+					background-color: var(--sc-color-el-primary);
+					border-radius: 50%;
+					transition: 0.5s;
+					z-index: -1;
+				}
+			}
+
+			a {
+				&:hover {
+					color: var(--sc-color-el-white);
+					border-color: var(--sc-color-el-primary);
+					i,
+					svg {
+						transform: translateX(40px);
+					}
+
+					&::before {
+						transform: scale(1.1);
+					}
+				}
+			}
+		}
+	}
+
+	// rating
+	&-rating-wrapper {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: inherit;
+		width: fit-content;
+		font-size: 16px;
+		line-height: 1;
+
+		svg {
+			max-width: 16px;
+			height: auto;
+		}
+
+		.r-icon {
+			position: relative;
+			line-height: 1;
+		}
+
+		.r-icon-wrapper {
+			&.r-icon-marked {
+				height: 100%;
+				inset-block-start: 0;
+				inset-inline-start: 0;
+				overflow: hidden;
+				position: absolute;
+				width: var(--r-rating-icon-marked-width);
+				z-index: 1;
+				fill: #ffaf02;
+				color: #ffaf02;
+			}
+
+			&.r-icon-unmarked {
+				fill: #999999;
+				color: #999999;
+			}
+
+			i,
+			svg {
+				display: inline-flex;
+				line-height: 1;
+			}
+		}
+	}
+}
+
+.sc_comment_form,
+.sc_form_wrapper {
+	label {
+		display: block;
+		color: var(--sc-color-el-title);
+		font-weight: 400;
+		line-height: 1.5;
+		margin-bottom: 5px;
+	}
+
+	input[type*="text"],
+	input[type*="email"],
+	input[type*="url"],
+	input[type*="number"],
+	input[type*="tel"],
+	input[type*="date"],
+	textarea,
+	.wpcf7-select,
+	.nice-select,
+	select {
+		border: 1px solid var(--sc-color-el-title);
+		border-radius: 5px;
+		margin-top: 5px;
+		outline: none;
+		box-shadow: 0 0 0 0;
+		transition: 0.3s;
+
+		&:focus {
+			border-color: var(--sc-color-el-primary);
+		}
+	}
+
+	input[type="submit"],
+	button[type="submit"] {
+		display: inline-flex;
+		gap: 10px;
+		align-items: center;
+		justify-content: center;
+		outline: none;
+		box-shadow: 0 0 0;
+		background-color: var(--sc-color-el-primary);
+		border: 1px solid var(--sc-color-el-primary);
+		color: var(--sc-color-el-white);
+		fill: var(--sc-color-el-white);
+		font-size: 16px;
+		line-height: 1;
+		font-weight: 600;
+		padding: 15px 25px;
+		border-radius: 5px;
+		transition: all 0.3s;
+
+		i,
+		svg {
+			display: inline-flex;
+			line-height: 1;
+		}
+		svg {
+			max-width: 16px;
+			height: auto;
+		}
+
+		&:hover,
+		&:focus {
+			background-color: var(--sc-color-el-primary);
+			border-color: var(--sc-color-el-primary);
+			color: var(--sc-color-el-white);
+		}
+	}
+	.wpcf7-list-item:first-child {
+		margin-left: 0;
+	}
+}
+.icon-position-after {
+	input[type="submit"],
+	button[type="submit"] {
+		i,
+		svg {
+			order: 15;
+		}
+	}
+}
+
+.sc {
+	&_btn {
+		svg {
+			width: 1em;
+			height: auto;
+		}
+
+		&.icon-position-after {
+			i,
+			svg {
+				order: 15;
+			}
+		}
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			font-size: 16px;
+			line-height: 1;
+			font-weight: 500;
+			color: var(--sc-color-el-primary);
+			text-decoration: none;
+			transition: all 0.3s;
+		}
+
+		.sc {
+			&-btn-default {
+				padding: 17px 35px;
+				border: 1px solid var(--sc-color-el-primary);
+				overflow: hidden;
+				z-index: 0;
+
+				&:hover {
+					color: var(--sc-color-el-primary);
+				}
+			}
+
+			&-btn-square {
+				flex-direction: column;
+				color: var(--sc-color-el-title);
+				text-align: center;
+				border: 1px solid currentColor;
+				height: 215px;
+				width: 215px;
+				padding: 20px;
+				z-index: 0;
+				transition: all 0.5s;
+
+				&:hover {
+					color: var(--sc-color-el-primary);
+				}
+
+				@media only screen and (max-width: 1199px) {
+					width: 200px;
+					height: 200px;
+				}
+				@media only screen and (max-width: 991px) {
+					width: 170px;
+					height: 170px;
+					font-size: 18px;
+				}
+			}
+
+			&-btn-underline {
+				color: var(--sc-color-el-title);
+				padding-bottom: 5px;
+				position: relative;
+
+				&::after {
+					position: absolute;
+					content: "";
+					width: 100%;
+					height: 1px;
+					left: 0;
+					bottom: 0;
+					background-color: var(--sc-color-el-title);
+					transition: all 0.3s;
+				}
+
+				&:hover {
+					color: var(--sc-color-el-primary);
+					fill: var(--sc-color-el-primary);
+
+					&::after {
+						width: 0%;
+					}
+				}
+			}
+
+			&-btn-oval {
+				color: var(--sc-color-el-title);
+				border: 1px solid currentColor;
+				padding: 32px 52px;
+				border-radius: 50% 50% 50% 50%/50% 50% 50% 50%;
+
+				&:hover {
+					color: var(--sc-color-el-primary);
+				}
+
+				@media only screen and (max-width: 991px) {
+					padding: 30px;
+				}
+			}
+
+			&-btn-circle {
+				width: 140px;
+				height: 140px;
+				color: var(--sc-color-el-white);
+				border-radius: 100%;
+				flex-direction: column;
+				background-color: var(--sc-color-el-primary);
+
+				&:hover {
+					color: var(--sc-color-el-white);
+				}
+
+				@media only screen and (max-width: 1199px) {
+					width: 130px;
+					height: 130px;
+				}
+			}
+
+			&-btn-ellipse {
+				color: var(--sc-color-el-title);
+				padding: 45px 45px;
+				position: relative;
+				background-color: var(--sc-color-el-title);
+				border-radius: 100%;
+				border-top-left-radius: 200%;
+				border-bottom-right-radius: 200%;
+				z-index: 1;
+
+				&::before {
+					position: absolute;
+					content: "";
+					width: calc(100% - 16px);
+					height: calc(100% - 2px);
+					background-color: var(--sc-color-el-white);
+					z-index: -1;
+					top: 50%;
+					left: 50%;
+					transform: translate(-50%, -50%);
+					border-radius: 100%;
+					border-top-left-radius: 200%;
+					border-bottom-right-radius: 200%;
+				}
+
+				&:hover {
+					color: var(--sc-color-el-primary);
+					background-color: var(--sc-color-el-primary);
+				}
+			}
+		}
+
+		.btn {
+			&-hover-divide {
+				overflow: hidden;
+				position: relative;
+				transition: all 1s;
+				z-index: 1;
+
+				&::after {
+					position: absolute;
+					content: "";
+					width: 0%;
+					height: 100%;
+					left: 50%;
+					top: 50%;
+					background-color: var(--sc-color-el-primary);
+					transform: translateX(-50%) translateY(-50%);
+					transition: all 0.75s;
+					opacity: 0.5;
+					z-index: -1;
+				}
+
+				&:hover {
+					color: var(--sc-color-el-white);
+					background-color: transparent;
+
+					&::after {
+						width: 120%;
+						opacity: 1;
+					}
+				}
+			}
+
+			&-hover-cross {
+				overflow: hidden;
+				position: relative;
+				transition: all 1s;
+
+				&::after {
+					position: absolute;
+					content: "";
+					width: 150%;
+					height: 0%;
+					left: 50%;
+					top: 50%;
+					background-color: var(--sc-color-el-primary);
+					transform: translateX(-50%) translateY(-50%);
+					transition: all 0.75s;
+					opacity: 0.5;
+					z-index: -1;
+				}
+				&:hover {
+					color: var(--sc-color-el-white);
+					background-color: transparent;
+
+					&::after {
+						height: 120%;
+						opacity: 1;
+					}
+				}
+			}
+
+			&-hover-cropping {
+				overflow: hidden;
+				position: relative;
+				transition: all 1s;
+
+				&::after {
+					position: absolute;
+					content: "";
+					width: 150%;
+					height: 0%;
+					left: 50%;
+					top: 50%;
+					background-color: var(--sc-color-el-primary);
+					transform: translateX(-50%) translateY(-50%) rotate(25deg);
+					transition: all 0.75s;
+					opacity: 0.5;
+					z-index: -1;
+				}
+
+				&:hover {
+					color: var(--sc-color-el-white);
+					background-color: transparent;
+
+					&::after {
+						height: 400%;
+						opacity: 1;
+					}
+				}
+			}
+
+			&-rollover-top {
+				position: relative;
+				transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+
+				&::after {
+					position: absolute;
+					left: 0px;
+					bottom: 0px;
+					height: 0px;
+					width: 100%;
+					z-index: -1;
+					content: "";
+					background-color: var(--sc-color-el-primary);
+					transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+				}
+
+				&:hover {
+					color: var(--sc-color-el-white);
+					background-color: transparent;
+					&::after {
+						top: 0%;
+						bottom: auto;
+						height: 100%;
+					}
+				}
+			}
+
+			&-rollover-left {
+				position: relative;
+				transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+
+				&::after {
+					position: absolute;
+					top: 0px;
+					right: 0px;
+					height: 100%;
+					width: 0px;
+					z-index: -1;
+					content: "";
+					background-color: var(--sc-color-el-primary);
+					transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1) 0s;
+				}
+
+				&:hover {
+					color: var(--sc-color-el-white);
+					background-color: transparent;
+
+					&::after {
+						left: 0%;
+						right: auto;
+						width: 100%;
+					}
+				}
+			}
+
+			&-parallal-border {
+				overflow: hidden;
+				position: relative;
+				transition: all 0.5s;
+
+				&::before {
+					position: absolute;
+					content: "";
+					width: 0%;
+					height: 0%;
+					bottom: 0;
+					left: 0;
+					opacity: 0;
+					border-bottom: 1px solid var(--sc-color-el-primary);
+					border-left: 1px solid var(--sc-color-el-primary);
+					transition: all 0.75s;
+				}
+
+				&::after {
+					position: absolute;
+					content: "";
+					width: 0%;
+					height: 0%;
+					top: 0;
+					right: 0;
+					opacity: 0;
+					border-top: 1px solid var(--sc-color-el-primary);
+					border-right: 1px solid var(--sc-color-el-primary);
+					transition: all 0.75s;
+				}
+
+				&:hover {
+					border-color: transparent !important;
+					color: var(--sc-color-el-primary);
+
+					&::before {
+						opacity: 1;
+						width: 100%;
+						height: 100%;
+					}
+
+					&::after {
+						opacity: 1;
+						width: 100%;
+						height: 100%;
+					}
+				}
+			}
+
+			&-rollover-cross {
+				overflow: hidden;
+				position: relative;
+				transition: all 0.5s;
+
+				&::before {
+					position: absolute;
+					content: "";
+					width: 100%;
+					height: 100%;
+					bottom: 100%;
+					left: 100%;
+					opacity: 0;
+					border-bottom: 1px solid var(--sc-color-el-primary);
+					border-left: 1px solid var(--sc-color-el-primary);
+					transition: all 0.75s;
+				}
+				&::after {
+					position: absolute;
+					content: "";
+					width: 100%;
+					height: 100%;
+					top: 100%;
+					right: 100%;
+					opacity: 0;
+					border-top: 1px solid var(--sc-color-el-primary);
+					border-right: 1px solid var(--sc-color-el-primary);
+					transition: all 0.75s;
+				}
+				&:hover {
+					border-color: transparent !important;
+					color: var(--sc-color-el-primary);
+
+					&::before {
+						bottom: 0;
+						left: 0;
+						opacity: 1;
+						width: 100%;
+						height: 100%;
+					}
+					&::after {
+						top: 0;
+						right: 0;
+						opacity: 1;
+						width: 100%;
+						height: 100%;
+					}
+				}
+			}
+		}
+	}
+}

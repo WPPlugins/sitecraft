@@ -1,0 +1,81 @@
+.elementor-panel {
+	.elementor-element {
+		.icon {
+			i[class^="sc-"] {
+				&::after {
+					content: "\e936";
+					position: absolute;
+					top: 5px;
+					right: 5px;
+					font-size: 8px;
+					transition: 0.3s;
+				}
+			}
+		}
+
+		&:hover {
+			.icon {
+				i[class^="sc-"] {
+					&::after {
+						color: #6a1fea;
+						filter: grayscale(0);
+						opacity: 1;
+						transform: scale(1.2);
+					}
+				}
+			}
+		}
+	}
+
+	:is(.elementor-panel-menu-item)[class*="elementor-panel-menu-item-sc-"] {
+		position: relative;
+
+		&::after {
+			content: "";
+			display: inline-block;
+			vertical-align: middle;
+			width: 16px;
+			height: 16px;
+			background-image: url(../../images/editor/sci.svg);
+			background-position: center center;
+			background-size: cover;
+			position: absolute;
+			top: 50%;
+			inset-inline-end: 1em;
+			transform: translateY(-50%);
+		}
+	}
+}
+
+.sci-logo {
+	&::after {
+		content: "";
+		display: inline-block;
+		vertical-align: middle;
+		width: 20px;
+		height: 20px;
+		background-image: url(../../images/editor/sci.svg);
+		background-position: center center;
+		background-size: contain;
+		margin-top: -4px;
+		margin-right: 2px;
+	}
+}
+.elementor-panel-heading-title {
+	&.elementor-section-title {
+		span {
+			&.sc_pro_text {
+				background: #4b4ae0;
+				color: #ffffff;
+				font-size: 11px;
+				padding: 5px 6px;
+				line-height: 1;
+				border-radius: 2px;
+				box-shadow: none;
+				position: absolute;
+				top: 14px;
+				right: 15px;
+			}
+		}
+	}
+}

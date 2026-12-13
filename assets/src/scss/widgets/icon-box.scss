@@ -1,0 +1,131 @@
+.sc_icon_box {
+	padding: 40px 28px;
+	width: 100%;
+	background-color: var(--sc-color-el-bg-2);
+	transition: all 0.4s ease-in-out;
+	border-radius: 8px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	z-index: 1;
+
+	&.icon_box_img {
+		padding: 0;
+	}
+
+	.sc_icon {
+		display: inline-flex;
+		color: var(--sc-color-el-primary);
+		font-size: 50px;
+		line-height: 1;
+		margin-bottom: 30px;
+
+		i,
+		svg {
+			display: inline-flex;
+			line-height: 1;
+		}
+
+		svg {
+			max-width: 50px;
+			height: auto;
+		}
+	}
+
+	.sc_img {
+		width: 100%;
+		margin-bottom: 20px;
+
+		img {
+			width: 100%;
+			object-fit: cover;
+		}
+	}
+
+	.sc_number {
+		display: inline-flex;
+		font-weight: 700;
+		color: var(--sc-color-el-title);
+		font-size: 18px;
+	}
+
+	.icon_box_title {
+		margin-top: 0;
+		margin-bottom: 15px;
+		font-weight: 600;
+		color: var(--sc-color-el-title);
+
+		a {
+			color: inherit;
+			transition: 0.4s;
+			&:hover {
+				color: var(--sc-color-el-primary);
+			}
+		}
+	}
+
+	.icon_box_description {
+		color: var(--sc-color-el-text);
+	}
+
+	.feature_list {
+		list-style: none;
+		margin: 10px 0 0 0;
+		padding: 0;
+
+		li {
+			color: var(--sc-color-el-text);
+			font-weight: 400;
+
+			&:not(:last-child) {
+				margin-bottom: 5px;
+			}
+
+			i,
+			svg {
+				display: inline-flex;
+				line-height: 1;
+				float: left;
+				margin-top: 4px;
+				margin-right: 6px;
+			}
+			svg {
+				max-width: 16px;
+				height: auto;
+			}
+		}
+	}
+
+	.sc_btn {
+		display: inline-flex;
+		margin-top: 20px;
+		font-weight: 700;
+		font-size: 18px;
+		line-height: 1;
+		color: var(--sc-color-el-primary);
+		text-decoration: none;
+		position: relative;
+		z-index: 1;
+		transition: 0.4s;
+
+		&::before {
+			content: "";
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			transform: scaleX(0);
+			transform-origin: left;
+			height: 1px;
+			width: 100%;
+			background-color: currentColor;
+			transition: 0.4s;
+		}
+
+		&:hover {
+			&::before {
+				transform: scaleX(1);
+			}
+		}
+	}
+}

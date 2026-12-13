@@ -49,5 +49,13 @@ return array(
     'SiteCraft\\Elementor\\Widgets\\Video_Popup' => $baseDir . '/includes/Elementor/Widgets/Video_Popup.php',
     'SiteCraft\\Extensions\\Sc_Custom_Css' => $baseDir . '/includes/Extensions/Sc_Custom_Css.php',
     'SiteCraft\\Extensions\\Sc_Scroll_To_Top' => $baseDir . '/includes/Extensions/Sc_Scroll_To_Top.php',
+    'SiteCraft\\Extensions\\Sc_Sticky' => $baseDir . '/includes/Extensions/Sc_Sticky.php',
     'SiteCraft\\Extensions\\Sc_Wrapper_Link' => $baseDir . '/includes/Extensions/Sc_Wrapper_Link.php',
+    'SiteCraft\\Template_Library\\Cache' => $baseDir . '/includes/Template_Library/Cache.php',
+    'SiteCraft\\Template_Library\\Importer' => $baseDir . '/includes/Template_Library/Importer.php',
+    'SiteCraft\\Template_Library\\License' => $baseDir . '/includes/Template_Library/License.php',
+    'SiteCraft\\Template_Library\\Mock_Preview' => $baseDir . '/includes/Template_Library/Mock_Preview.php',
+    'SiteCraft\\Template_Library\\Rest_Controller' => $baseDir . '/includes/Template_Library/Rest_Controller.php',
+    'SiteCraft\\Template_Library\\Server_Client' => $baseDir . '/includes/Template_Library/Server_Client.php',
+    'SiteCraft\\Template_Library\\Template_Library' => $baseDir . '/includes/Template_Library/Template_Library.php',
 );

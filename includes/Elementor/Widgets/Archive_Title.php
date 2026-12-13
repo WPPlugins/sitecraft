@@ -372,7 +372,7 @@ class Archive_Title extends Widget_Base {
         }
       }
     } elseif (is_day()) {
-      $title = esc_html__('Blogs for', 'designsuite') . get_the_time('F jS, Y');
+      $title = esc_html__('Blogs for', 'sitecraft') . get_the_time('F jS, Y');
       if ($settings['custom_condition'] == 'yes') {
         $list       = $settings['list'];
         $list_types = wp_list_pluck($list, 'list_type');
@@ -383,7 +383,7 @@ class Archive_Title extends Widget_Base {
         }
       }
     } elseif (is_month()) {
-      $title = esc_html__('Blogs for', 'designsuite') . get_the_time('F, Y');
+      $title = esc_html__('Blogs for', 'sitecraft') . get_the_time('F, Y');
       if ($settings['custom_condition'] == 'yes') {
         $list       = $settings['list'];
         $list_types = wp_list_pluck($list, 'list_type');
@@ -394,7 +394,7 @@ class Archive_Title extends Widget_Base {
         }
       }
     } elseif (is_year()) {
-      $title = esc_html__('Blogs for', 'designsuite') . get_the_time('Y');
+      $title = esc_html__('Blogs for', 'sitecraft') . get_the_time('Y');
       if ($settings['custom_condition'] == 'yes') {
         $list       = $settings['list'];
         $list_types = wp_list_pluck($list, 'list_type');
@@ -417,7 +417,7 @@ class Archive_Title extends Widget_Base {
         }
       }
     } elseif (is_404()) {
-      $title = esc_html__('404 Error', 'designsuite');
+      $title = esc_html__('404 Error', 'sitecraft');
       if ($settings['custom_condition'] == 'yes') {
         $list       = $settings['list'];
         $list_types = wp_list_pluck($list, 'list_type');

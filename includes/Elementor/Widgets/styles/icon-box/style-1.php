@@ -1,12 +1,15 @@
 <?php
 
 use Elementor\Group_Control_Image_Size;
+use Elementor\Utils;
 use Elementor\Icons_Manager;
 
 // Exit if accessed directly.
 if (!defined('ABSPATH')) {
   exit;
 }
+
+$settings = $this->get_settings_for_display();
 
 $this->add_render_attribute('wrapper', 'class', 'sc_icon_box');
 if ('image' === $settings['icon_type']) {
@@ -46,7 +49,7 @@ $this->add_render_attribute('title_args', 'class', 'icon_box_title');
     <!-- title -->
     <?php if (!empty($title)): printf(
         '<%1$s %2$s>%3$s</%1$s>',
-        tag_escape($settings['sc_tag']),
+        tag_escape(Utils::validate_html_tag($settings['sc_tag'] ?? 'h4')),
         $this->get_render_attribute_string('title_args'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by Elementor get_render_attribute_string().
         wp_kses_post($title)
       );

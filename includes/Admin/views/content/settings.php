@@ -57,6 +57,8 @@ $is_pro = \SiteCraft\sitecraft_is_pro_active();
               $is_new = !empty($setting['is_new']);
               $has_submenu = !empty($setting['has_submenu']);
               $is_disabled = ($is_pro_feature && !$is_pro) || $is_upcoming;
+              $requires = $setting['requires'] ?? '';
+              $is_hidden = $requires && empty($advanced_settings[$requires]);
 
               $card_classes = ['sc_setting_card sc-setting-card'];
               if ($is_enabled) $card_classes[] = 'is-active';
@@ -67,6 +69,8 @@ $is_pro = \SiteCraft\sitecraft_is_pro_active();
               ?>
               <div class="<?php echo esc_attr(implode(' ', $card_classes)); ?>"
                 data-setting="<?php echo esc_attr($setting_key); ?>"
+                data-requires="<?php echo esc_attr($requires); ?>"
+                <?php if ($is_hidden) echo 'style="display: none;"'; ?>
                 data-status="<?php echo $is_enabled ? 'active' : 'inactive'; ?>"
                 data-has-submenu="<?php echo $has_submenu ? 'true' : 'false'; ?>"
                 data-submenu-slug="<?php echo esc_attr($setting['submenu_slug'] ?? ''); ?>">

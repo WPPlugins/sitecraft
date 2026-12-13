@@ -1,0 +1,219 @@
+:root {
+	--sc-admin-white-color: #ffffff;
+	--sc-admin-black-color: #000000;
+	--sc-admin-primary-color: #6a1fea;
+	--sc-admin-primary-hover-color: rgba(106, 31, 234, 0.9);
+	--sc-admin-title-color: #0f1524;
+	--sc-admin-text-color: #6e7191;
+	--sc-admin-bg-color: #f5f7fa;
+	--sc-admin-bg-primary: #f3ecfd;
+	--sc-admin-border-color: #dcdfe5;
+	--sc-admin-hero-gradient: linear-gradient(135deg, hsl(262, 83%, 52%), hsl(291, 85%, 55%), hsl(174, 72%, 40%));
+	--sc-admin-new-color: #00a32a;
+	--sc-admin-pro-color: #ffa000;
+	--sc-admin-coming-color: #ff6b3a;
+}
+
+#adminmenu {
+	.toplevel_page_sitecraft {
+		.wp-menu-image {
+			img {
+				opacity: 1;
+				padding: 5px 0 0;
+			}
+		}
+
+		a:has(.sitecraft-upgrade-menu) {
+			background-color: var(--sc-admin-primary-color);
+			color: var(--sc-admin-white-color);
+			font-weight: bold;
+		}
+	}
+}
+
+#wpcontent {
+	.notice,
+	.updated,
+	.error {
+		margin: 10px 0 15px;
+	}
+
+	.sc-admin-notices {
+		.notice,
+		.updated,
+		.error {
+			margin: 10px 0 15px;
+		}
+	}
+}
+
+.sc {
+	// button
+	&-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		font-size: 0.875rem;
+		line-height: 1;
+		background-color: transparent;
+		border: 1px solid transparent;
+		color: var(--sc-admin-title-color);
+		font-weight: 500;
+		padding: 0.7rem 1rem;
+		cursor: pointer;
+		transition: all 0.3s ease-in-out 0s;
+		text-decoration: none;
+		border-radius: 0.5rem;
+
+		&:disabled {
+			pointer-events: none;
+			background-color: #e5e7eb;
+			border-color: #e5e7eb;
+			color: var(--sc-admin-text-color);
+		}
+
+		i,
+		svg {
+			display: inline-flex;
+			line-height: 1;
+			font-size: 130%;
+			font-weight: inherit;
+		}
+
+		&-primary {
+			background-color: var(--sc-admin-primary-color);
+			border-color: var(--sc-admin-primary-color);
+			color: var(--sc-admin-white-color);
+
+			&:hover,
+			&:focus {
+				background-color: var(--sc-admin-primary-hover-color);
+				border-color: var(--sc-admin-primary-hover-color);
+				color: var(--sc-admin-white-color);
+			}
+		}
+		&-secondary {
+			background-color: var(--sc-admin-bg-primary);
+			backdrop-filter: blur(4px);
+			border-color: var(--sc-admin-border-color);
+			color: var(--sc-admin-primary-color);
+
+			&:hover,
+			&:focus {
+				border-color: var(--sc-admin-primary-color);
+				color: var(--sc-admin-primary-color);
+			}
+		}
+	}
+
+	// global tags (post types)
+	&-template-tabs {
+		margin-bottom: 10px;
+
+		.nav-tab {
+			position: relative;
+			border: none;
+			background-color: transparent;
+			display: flex;
+			align-items: center;
+			font-size: 1rem;
+			line-height: 1.25rem;
+			font-weight: 600;
+			color: var(--sc-admin-title-color);
+			padding: 0.75rem 1rem;
+			text-decoration: none;
+			margin: 0;
+			animation-duration: 0.15s;
+			transition-duration: 0.15s;
+			transition-property: all;
+			transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+			&:focus,
+			&:focus-visible {
+				outline: none;
+				box-shadow: 0 0 0;
+			}
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset-inline-start: 0;
+				bottom: -1px;
+				width: 100%;
+				height: 2px;
+				background-color: transparent;
+			}
+
+			&:hover {
+				color: var(--sc-admin-primary-color);
+			}
+
+			&.nav-tab-active {
+				color: var(--sc-admin-primary-color);
+
+				&::before {
+					background-color: var(--sc-admin-primary-color);
+				}
+			}
+		}
+	}
+}
+
+.sitecraft {
+	// Header
+	&_header {
+		background-color: rgba(255, 255, 255, 0.9);
+		border-bottom: 1px solid var(--sc-admin-border-color);
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		line-height: 1;
+
+		.sc-btn {
+			i,
+			svg {
+				align-items: end;
+			}
+		}
+
+		&_inner {
+			display: flex;
+			align-items: center;
+			width: 100%;
+			gap: 15px;
+			padding-bottom: 1.5rem;
+			padding-top: 1.5rem;
+
+			.sc_header_right {
+				margin-left: auto;
+				display: flex;
+				gap: 0.75rem;
+			}
+		}
+
+		&_logo {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+
+			.logo_img {
+				display: inline-flex;
+				max-width: 50px;
+				width: 100%;
+				line-height: 1;
+
+				img {
+					max-width: 100%;
+					height: auto;
+				}
+			}
+			.title {
+				font-weight: 600;
+				color: var(--sc-admin-title-color);
+				padding: 0;
+			}
+		}
+	}
+}

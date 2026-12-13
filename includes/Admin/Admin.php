@@ -199,7 +199,7 @@ class Admin {
                 <div class="sc_header_right">
                   <a href="<?php echo esc_url(admin_url('post-new.php?post_type=sc_theme_builder')); ?>" class="sc-btn sc-btn-primary sc-builder-action">
                     <i class="dashicons dashicons-plus"></i>
-                    <?php esc_html_e('Add New Layout', 'houzez'); ?>
+                    <?php esc_html_e('Add New Layout', 'sitecraft'); ?>
                   </a>
                 </div>
               </div>

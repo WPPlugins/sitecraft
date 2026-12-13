@@ -13,6 +13,7 @@ use SiteCraft\Assets\Assets;
 use SiteCraft\Ajax\Ajax;
 use SiteCraft\Elementor\Elementor_Manager;
 use SiteCraft\Builder\Theme_Builder;
+use SiteCraft\Template_Library\Template_Library;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -94,6 +95,7 @@ final class Plugin {
     if (did_action('elementor/loaded')) {
       Elementor_Manager::instance();
       Theme_Builder::get_instance();
+      Template_Library::instance();
     }
   }
 

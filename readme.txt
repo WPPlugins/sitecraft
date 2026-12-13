@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Elementor tested up to: 4.4
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,7 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 - **Custom CSS** – Custom CSS within Elementor for precise design control
 - **Wrapper Link** – Transform any container into a clickable link
 - **Scroll to Top** – Elegant, customizable back-to-top button
+- **Sticky** – Sticky headers and sidebars, with a transparent header option
 
 **🔧 For Developers**
 - Clean, documented codebase
@@ -47,7 +48,6 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 
 🛣️ **Roadmap (Coming Soon):**
 - ✅ **GSAP Animations** for smooth scroll and reveals
-- ✅ **Template Library** with ready-to-use designs
 - ✅ **Custom Post Type Builder** for advanced users
 - ✅ **WooCommerce Widgets** for online stores
 - ✅ **Premium Extension Ecosystem** with advanced features
@@ -101,6 +101,7 @@ SiteCraft offers a comprehensive collection of Elementor widgets:
 - **[Custom CSS](https://sitecraft.themeshala.com/docs/custom-css/)** – Add custom CSS within Elementor for precise design control
 - **[Wrapper Link](https://sitecraft.themeshala.com/docs/wrapper-link/)** – Transform entire sections into clickable links
 - **[Scroll To Top](https://sitecraft.themeshala.com/docs/scroll-to-top/)** – Elegant, customizable back-to-top button with progress indicator
+- **[Sticky](https://sitecraft.themeshala.com/docs/sticky/)** – Sticky headers and sidebars, with a transparent header option
 
 🔒 **Brought to you by SecureSofts**
 SiteCraft is developed with enterprise-grade security and performance standards. Every line of code is crafted for reliability and scalability.
@@ -164,7 +165,39 @@ Production assets:
 
 Production assets are generated from the source files during the build process.
 
+Build instructions (requires Node.js 18+):
+1. Run `npm install` in the plugin folder.
+2. Run `npm run build` for production files, or `npm run dev` to watch for changes.
+
+The build configuration is in `webpack.config.js` and `package.json`, both included in the plugin.
+
+== External services ==
+
+SiteCraft includes a template library inside the Elementor editor. It loads ready-made page, section and kit templates from the SiteCraft template server operated by ThemeShala.
+
+* Service: SiteCraft template server (https://templates.themeshala.com).
+* When it is used: only when a logged-in user with editing permission opens the library window in Elementor, searches or filters it, clicks Sync, or inserts a template. Nothing is requested when the editor or the admin loads, and nothing is requested for site visitors.
+* What is sent: the request itself (the list, search term, category or template ID being browsed) together with the plugin version, Elementor version and site language. No site address, user data or license key is sent when browsing or inserting free templates. Optional usage statistics are not sent.
+* What is received: template metadata, thumbnails, and template content as data (Elementor JSON and images). No code is downloaded or executed from the server.
+* Images: if "Import template images" is on (Settings > Template Library), images used by an inserted template are downloaded from the server into your Media Library. You can switch this off, or the whole library, in the SiteCraft settings.
+* Thumbnails and live previews are loaded by your browser directly from the server, so, as with any web page, it sees your IP address and browser type. Your site address is not sent.
+* Favorites are stored on your own site only.
+* Terms of service: https://sitecraft.themeshala.com/terms/
+* Privacy policy: https://sitecraft.themeshala.com/privacy/
+
 == Changelog ==
+
+= 1.2.0 - 12/13/2026 =
+* New: Template library inside the Elementor editor with ready-made sections, pages and kits
+* New: Live preview, search, categories and favorites in the library
+* New: Settings to turn the library and image import on or off
+* New: Sticky extension for headers, sidebars and containers, with transparent header, scroll-up and effects offset options
+* Fixed: Post Content widget now keeps formatting, shortcodes and Elementor designs
+* Fixed: Theme Builder templates for specific pages now take priority over sitewide ones
+* Fixed: Breadcrumbs now show the category and current page by default
+* Fixed: Turning Theme Builder off, or unpublishing a block, now hides it
+* Fixed: Theme Builder templates are no longer public pages or listed in the sitemap
+* Fixed: Theme Builder settings popup and Elementor editor preview issues
 
 = 1.1.0 - 12/6/2026 =
 * New: Breadcrumbs widget (supports Yoast SEO and Rank Math breadcrumbs)

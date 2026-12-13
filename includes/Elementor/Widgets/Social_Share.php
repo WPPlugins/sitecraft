@@ -354,7 +354,7 @@ class Social_Share extends Widget_Base {
     $this->add_responsive_control(
       'column_gap',
       [
-        'label'      => esc_html__('Columns Gap', 'elementor-pro'),
+        'label'      => esc_html__('Columns Gap', 'sitecraft'),
         'type'       => Controls_Manager::SLIDER,
         'size_units' => ['px', 'em', 'rem', 'custom'],
         'default'    => [
@@ -371,7 +371,7 @@ class Social_Share extends Widget_Base {
     $this->add_responsive_control(
       'row_gap',
       [
-        'label'      => esc_html__('Rows Gap', 'elementor-pro'),
+        'label'      => esc_html__('Rows Gap', 'sitecraft'),
         'type'       => Controls_Manager::SLIDER,
         'size_units' => ['px', 'em', 'rem', 'custom'],
         'default'    => [
@@ -388,7 +388,7 @@ class Social_Share extends Widget_Base {
     $this->add_responsive_control(
       'button_size',
       [
-        'label'     => esc_html__('Button Size', 'elementor-pro'),
+        'label'     => esc_html__('Button Size', 'sitecraft'),
         'type'      => Controls_Manager::SLIDER,
         'range'     => [
           'px' => [
@@ -406,7 +406,7 @@ class Social_Share extends Widget_Base {
     $this->add_responsive_control(
       'icon_size',
       [
-        'label'          => esc_html__('Icon Size', 'elementor-pro'),
+        'label'          => esc_html__('Icon Size', 'sitecraft'),
         'type'           => Controls_Manager::SLIDER,
         'size_units'     => ['px', 'em', 'rem', 'custom'],
         'range'          => [
@@ -441,7 +441,7 @@ class Social_Share extends Widget_Base {
     $this->add_responsive_control(
       'button_height',
       [
-        'label'          => esc_html__('Button Height', 'elementor-pro'),
+        'label'          => esc_html__('Button Height', 'sitecraft'),
         'type'           => Controls_Manager::SLIDER,
         'size_units'     => ['px', 'em', 'rem', 'vh', 'custom'],
         'range'          => [
@@ -473,7 +473,7 @@ class Social_Share extends Widget_Base {
     $this->add_responsive_control(
       'border_size',
       [
-        'label'      => esc_html__('Border Width', 'elementor-pro'),
+        'label'      => esc_html__('Border Width', 'sitecraft'),
         'type'       => Controls_Manager::SLIDER,
         'size_units' => ['px', '%', 'em', 'rem', 'vw', 'custom'],
         'default'    => [
@@ -502,11 +502,11 @@ class Social_Share extends Widget_Base {
     $this->add_control(
       'color_source',
       [
-        'label'        => esc_html__('Color', 'elementor-pro'),
+        'label'        => esc_html__('Color', 'sitecraft'),
         'type'         => Controls_Manager::SELECT,
         'options'      => [
-          'official' => esc_html__('Official', 'elementor-pro'),
-          'custom'   => esc_html__('Custom', 'elementor-pro'),
+          'official' => esc_html__('Official', 'sitecraft'),
+          'custom'   => esc_html__('Custom', 'sitecraft'),
         ],
         'default'      => 'official',
         'prefix_class' => 'elementor-share-buttons--color-',
@@ -526,14 +526,14 @@ class Social_Share extends Widget_Base {
     $this->start_controls_tab(
       'tab_button_normal',
       [
-        'label' => esc_html__('Normal', 'elementor-pro'),
+        'label' => esc_html__('Normal', 'sitecraft'),
       ]
     );
 
     $this->add_control(
       'primary_color',
       [
-        'label'     => esc_html__('Primary Color', 'elementor-pro'),
+        'label'     => esc_html__('Primary Color', 'sitecraft'),
         'type'      => Controls_Manager::COLOR,
         'default'   => '',
         'selectors' => [
@@ -545,7 +545,7 @@ class Social_Share extends Widget_Base {
     $this->add_control(
       'secondary_color',
       [
-        'label'     => esc_html__('Secondary Color', 'elementor-pro'),
+        'label'     => esc_html__('Secondary Color', 'sitecraft'),
         'type'      => Controls_Manager::COLOR,
         'selectors' => [
           '{{WRAPPER}}' => '--e-share-buttons-secondary-color: {{VALUE}}',
@@ -562,14 +562,14 @@ class Social_Share extends Widget_Base {
     $this->start_controls_tab(
       'tab_button_hover',
       [
-        'label' => esc_html__('Hover', 'elementor-pro'),
+        'label' => esc_html__('Hover', 'sitecraft'),
       ]
     );
 
     $this->add_control(
       'primary_color_hover',
       [
-        'label'     => esc_html__('Primary Color', 'elementor-pro'),
+        'label'     => esc_html__('Primary Color', 'sitecraft'),
         'type'      => Controls_Manager::COLOR,
         'selectors' => [
           '{{WRAPPER}} .elementor-share-btn:hover' => '--e-share-buttons-primary-color: {{VALUE}}',
@@ -580,7 +580,7 @@ class Social_Share extends Widget_Base {
     $this->add_control(
       'secondary_color_hover',
       [
-        'label'     => esc_html__('Secondary Color', 'elementor-pro'),
+        'label'     => esc_html__('Secondary Color', 'sitecraft'),
         'type'      => Controls_Manager::COLOR,
         'selectors' => [
           '{{WRAPPER}} .elementor-share-btn:hover' => '--e-share-buttons-secondary-color: {{VALUE}}',
@@ -605,7 +605,7 @@ class Social_Share extends Widget_Base {
     $this->add_control(
       'text_padding',
       [
-        'label'      => esc_html__('Text Padding', 'elementor-pro'),
+        'label'      => esc_html__('Text Padding', 'sitecraft'),
         'type'       => Controls_Manager::DIMENSIONS,
         'size_units' => ['px', '%', 'em', 'rem', 'custom'],
         'selectors'  => [
@@ -719,6 +719,7 @@ class Social_Share extends Widget_Base {
             'class'      => ['elementor-share-btn', 'elementor-share-btn_' . $network_name],
             'role'       => 'button',
             'tabindex'   => '0',
+            /* translators: %s: network name */
             'aria-label' => sprintf(esc_attr__('Share on %s', 'sitecraft'), esc_attr($network_name)),
           ]
         );

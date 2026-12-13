@@ -1,0 +1,42 @@
+.sc-breadcrumbs {
+	&-list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&-external {
+		display: flex;
+		flex-wrap: wrap;
+	}
+
+	.sc-bc-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+	}
+
+	a {
+		color: var(--sc-color-el-text);
+		text-decoration: none;
+		transition: color 0.3s;
+
+		&:hover {
+			color: var(--sc-color-el-primary);
+		}
+	}
+
+	.sc-bc-current {
+		color: var(--sc-color-el-title);
+	}
+
+	.sc-bc-sep {
+		color: var(--sc-color-el-text);
+		opacity: 0.7;
+	}
+}

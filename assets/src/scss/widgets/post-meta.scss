@@ -1,0 +1,264 @@
+.sc {
+	&-category-wrap,
+	&-meta-list {
+		flex-wrap: wrap;
+		display: flex;
+
+		a {
+			transition: 0.3s;
+		}
+	}
+	&-meta-list,
+	&-meta-list ul {
+		padding: 0;
+		margin: 0;
+	}
+	&-meta-list {
+		gap: 15px;
+
+		path {
+			transition: 0.3s;
+		}
+		svg {
+			width: 1em;
+			height: auto;
+		}
+		i,
+		svg {
+			margin-right: 5px;
+		}
+
+		li {
+			display: flex;
+			align-items: center;
+		}
+
+		&.style-1 {
+			li,
+			li a {
+				color: var(--sc-color-el-title);
+				font-size: 14px;
+				font-weight: 400;
+				line-height: 1.7;
+			}
+			> li {
+				a {
+					&:hover {
+						color: var(--sc-color-el-primary);
+					}
+				}
+			}
+		}
+
+		&.style-2 {
+			gap: 10px 50px;
+			align-items: center;
+
+			> li {
+				align-items: flex-start;
+				flex-direction: column;
+				position: relative;
+
+				&::after {
+					position: absolute;
+					content: "";
+					width: 1px;
+					height: 100%;
+					background-color: #efefef;
+					inset-inline-end: -25px;
+					top: 50%;
+					transform: translateY(-50%);
+				}
+
+				&:last-child {
+					&::after {
+						display: none;
+					}
+				}
+
+				a {
+					color: var(--sc-color-el-title);
+					font-size: 16px;
+					font-weight: 500;
+					line-height: 1.6;
+					text-transform: capitalize;
+					&:hover {
+						color: var(--sc-color-el-primary);
+					}
+				}
+
+				.label {
+					color: var(--sc-color-el-text);
+					font-size: 14px;
+					font-weight: 500;
+					line-height: 1.6;
+					text-transform: capitalize;
+					margin-bottom: 5px;
+					display: flex;
+					align-items: center;
+				}
+				&.sc-author-wrap {
+					flex-direction: row;
+					align-items: center;
+				}
+				.sc-author-img {
+					margin-inline-end: 15px;
+
+					img {
+						width: 60px;
+						height: 60px;
+						border-radius: 100%;
+						-o-object-fit: cover;
+						object-fit: cover;
+					}
+				}
+				.sc-meta-view {
+					display: flex;
+				}
+			}
+		}
+
+		.sc-btn-default {
+			padding: 0;
+			border: none;
+		}
+	}
+	&-category-list {
+		gap: 5px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+
+		> li {
+			&:after {
+				content: ",";
+			}
+			&:last-child {
+				&::after {
+					display: none;
+				}
+			}
+		}
+	}
+	&-post-tags {
+		gap: 6px 12px;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+
+		li {
+			position: relative;
+
+			&::after {
+				content: attr(data-separator);
+				display: inline-block;
+				font-size: 16px;
+				position: absolute;
+				top: 0;
+				inset-inline-end: -5px;
+			}
+
+			&:last-child {
+				&::after {
+					display: none;
+				}
+			}
+
+			a {
+				display: inline-block;
+				text-transform: capitalize;
+				transition: 0.3s;
+				font-weight: 500;
+				border: none;
+				padding: 0;
+
+				&:hover {
+					color: var(--sc-color-el-primary);
+				}
+			}
+		}
+	}
+	&-separator {
+		position: relative;
+
+		&::after {
+			content: attr(data-separator);
+			display: inline-block;
+			margin-inline-start: 12px;
+			font-size: 16px;
+		}
+	}
+	&-post-paginate {
+		width: 100%;
+		display: grid;
+		align-items: center;
+		grid-template-columns: 1fr 1fr;
+
+		a {
+			color: var(--sc-color-el-title);
+			display: inline-flex;
+			flex-direction: column;
+			justify-content: center;
+
+			* {
+				transition: 0.3s;
+			}
+
+			.title {
+				font-size: 18px;
+				margin-bottom: 20px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				width: 100%;
+			}
+
+			.next-prev {
+				gap: 10px;
+				align-items: center;
+				display: inline-flex;
+			}
+		}
+
+		.post-next {
+			text-align: end;
+
+			a {
+				text-align: end;
+				align-items: flex-end;
+			}
+		}
+
+		svg {
+			width: 1em;
+			height: auto;
+		}
+
+		&.layout-2 {
+			a {
+				flex-direction: row;
+				align-items: center;
+				border: 1px solid;
+				height: 200px;
+				width: 200px;
+				border-radius: 100%;
+			}
+		}
+
+		@media (max-width: 767px) {
+			grid-template-columns: 1fr;
+
+			.post-next {
+				text-align: start;
+			}
+		}
+	}
+	&-meta-date,
+	&-meta-view {
+		color: var(--sc-color-el-title);
+		font-size: 16px;
+		font-weight: 500;
+		line-height: 1.6;
+		text-transform: capitalize;
+	}
+}

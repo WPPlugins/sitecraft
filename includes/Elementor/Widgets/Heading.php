@@ -14,6 +14,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Typography;
+use Elementor\Utils;
 use Elementor\Widget_Base;
 use SiteCraft\Elementor\Traits\Widget_Base as SiteCraft_Widget_Trait;
 
@@ -530,7 +531,7 @@ class Heading extends Widget_Base {
     // Output
     printf(
       '<%1$s %2$s>%3$s</%1$s>',
-      tag_escape($settings['title_tag']),
+      tag_escape(Utils::validate_html_tag($settings['title_tag'] ?: 'h2')),
       $this->get_render_attribute_string('heading'), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by Elementor get_render_attribute_string().
       wp_kses_post($title)
     );

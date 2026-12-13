@@ -125,6 +125,7 @@ $this->add_render_attribute('wrapper', 'class', 'sc_posts_wrap style-3');
               $icon       = $settings['selected_icon'] ?? [];
 
               $aria_label = sprintf(
+                /* translators: %s: post title */
                 esc_attr__('Read more about %s', 'sitecraft'),
                 get_the_title()
               ); ?>

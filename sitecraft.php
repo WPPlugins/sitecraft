@@ -4,7 +4,7 @@
  * Plugin Name: SiteCraft
  * Plugin URI:https://themeshala.com/sitecraft/
  * Description: Elementor Addons with Widgets & Extensions
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: ThemeShala
  * Author URI: https://themeshala.com
  * Text Domain: sitecraft
@@ -13,7 +13,6 @@
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * 
- * Tested up to: 7.2
  * Elementor tested up to: 4.4
  * Elementor Pro tested up to: 4.4
  * 
@@ -93,9 +92,9 @@ define('SITECRAFT_DOCS_BASE_URL', 'https://sitecraft.themeshala.com/docs/');
 
 // Version with debug support.
 if (file_exists(plugin_dir_path(__FILE__) . '.dev')) {
-  define('SITECRAFT_VERSION', '1.1.0-' . time());
+  define('SITECRAFT_VERSION', '1.2.0-' . time());
 } else {
-  define('SITECRAFT_VERSION', '1.1.0');
+  define('SITECRAFT_VERSION', '1.2.0');
 }
 
 /**

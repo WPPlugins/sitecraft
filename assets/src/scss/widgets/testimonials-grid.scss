@@ -1,0 +1,97 @@
+.sc_testimonials_grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	column-gap: 30px;
+	row-gap: 30px;
+}
+.sc_testimonial_item {
+	width: 100%;
+	background-color: var(--sc-color-el-bg-2);
+	padding: 40px 30px 35px;
+	border-radius: 8px;
+
+	.sc-rating-wrapper {
+		font-size: 18px;
+		gap: 3px;
+	}
+
+	.reviewer_text {
+		font-size: 18px;
+		line-height: 1.5;
+		color: var(--sc-color-el-text);
+		padding-top: 23px;
+		padding-bottom: 23px;
+		border-bottom: 1px dashed var(--sc-color-el-text);
+		margin-bottom: 30px;
+	}
+
+	.sc_reviewer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+	.reviewer_image {
+		display: inline-flex;
+
+		img {
+			border: 0px solid transparent;
+			width: 80px;
+			height: 80px;
+			border-radius: 100%;
+			overflow: hidden;
+			object-fit: cover;
+			object-position: top center;
+		}
+	}
+
+	.name {
+		margin: 0;
+		color: var(--sc-color-el-title);
+		font-weight: 600;
+	}
+	.designation {
+		display: flex;
+		font-size: 15px;
+		line-height: 1;
+		color: var(--sc-color-el-text);
+		margin-top: 10px;
+	}
+
+	&.style-2 {
+		.sc_reviewer {
+			justify-content: space-between;
+
+			&_inner {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 12px;
+			}
+		}
+		.reviewer_text {
+			padding-bottom: 0;
+			margin-bottom: 0;
+			border-bottom: none;
+			padding-top: 23px;
+			margin-top: 30px;
+			border-top: 1px dashed var(--sc-color-el-text);
+		}
+	}
+
+	&.style-3 {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		border: 1px solid var(--sc-color-el-primary);
+
+		.reviewer_image {
+			margin-bottom: 15px;
+		}
+		.reviewer_text {
+			border: none;
+			padding-bottom: 0;
+		}
+	}
+}
