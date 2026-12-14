@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Elementor tested up to: 4.4
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,10 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 - **Wrapper Link** – Transform any container into a clickable link
 - **Scroll to Top** – Elegant, customizable back-to-top button
 - **Sticky** – Sticky headers and sidebars, with a transparent header option
+
+**🔤 Site Tools** (switch on under SiteCraft > Settings)
+- **Custom Fonts** – Upload your own fonts and use them in Elementor typography
+- **Custom Icons** – Add IcoMoon or Fontello icon packs to Elementor's icon picker
 
 **🔧 For Developers**
 - Clean, documented codebase
@@ -186,6 +190,10 @@ SiteCraft includes a template library inside the Elementor editor. It loads read
 * Privacy policy: https://sitecraft.themeshala.com/privacy/
 
 == Changelog ==
+
+= 1.2.1 - 12/14/2026 =
+* New: Custom Fonts - upload WOFF2, WOFF, TTF or OTF fonts, or pick them from the Media Library, and use them in Elementor typography
+* New: Custom Icons - upload IcoMoon or Fontello icon packs and use them in Elementor's icon picker
 
 = 1.2.0 - 12/13/2026 =
 * New: Template library inside the Elementor editor with ready-made sections, pages and kits

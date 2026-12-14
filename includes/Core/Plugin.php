@@ -14,6 +14,8 @@ use SiteCraft\Ajax\Ajax;
 use SiteCraft\Elementor\Elementor_Manager;
 use SiteCraft\Builder\Theme_Builder;
 use SiteCraft\Template_Library\Template_Library;
+use SiteCraft\Fonts\Custom_Fonts;
+use SiteCraft\Icons\Custom_Icons;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -96,6 +98,14 @@ final class Plugin {
       Elementor_Manager::instance();
       Theme_Builder::get_instance();
       Template_Library::instance();
+
+      if (\SiteCraft\sitecraft_is_advanced_enabled('enable_custom_fonts')) {
+        Custom_Fonts::instance();
+      }
+
+      if (\SiteCraft\sitecraft_is_advanced_enabled('enable_custom_icons')) {
+        Custom_Icons::instance();
+      }
     }
   }
 
