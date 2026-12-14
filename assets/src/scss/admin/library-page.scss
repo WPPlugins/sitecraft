@@ -25,12 +25,24 @@
 
 		&:hover,
 		&:focus {
+			border-radius: 8px;
 			color: var(--sc-admin-primary-color, #6a1fea);
 			border-color: var(--sc-admin-primary-color, #6a1fea);
 
 			.dashicons {
 				transform: translateX(-3px);
 			}
+		}
+		// No ring after a mouse click; keyboard users still see where they are.
+		&:focus:not(:focus-visible) {
+			outline: none;
+			box-shadow: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--sc-admin-primary-color, #6a1fea);
+			outline-offset: 2px;
+			box-shadow: none;
 		}
 	}
 
@@ -473,6 +485,11 @@
 	}
 
 	@media (max-width: 782px) {
+		// The wrap's right gap is narrower here; a wider pull would scroll the page sideways.
+		> .sitecraft_header {
+			margin-right: -12px;
+		}
+
 		&__font {
 			flex-wrap: wrap;
 		}

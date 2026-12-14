@@ -57,6 +57,8 @@ return array(
     'SiteCraft\\Icons\\Admin_Page' => $baseDir . '/includes/Icons/Admin_Page.php',
     'SiteCraft\\Icons\\Custom_Icons' => $baseDir . '/includes/Icons/Custom_Icons.php',
     'SiteCraft\\Icons\\Icon_Pack' => $baseDir . '/includes/Icons/Icon_Pack.php',
+    'SiteCraft\\PostTypes\\Admin_Page' => $baseDir . '/includes/PostTypes/Admin_Page.php',
+    'SiteCraft\\PostTypes\\Post_Types' => $baseDir . '/includes/PostTypes/Post_Types.php',
     'SiteCraft\\Template_Library\\Cache' => $baseDir . '/includes/Template_Library/Cache.php',
     'SiteCraft\\Template_Library\\Importer' => $baseDir . '/includes/Template_Library/Importer.php',
     'SiteCraft\\Template_Library\\License' => $baseDir . '/includes/Template_Library/License.php',

@@ -7,7 +7,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Elementor tested up to: 4.4
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,7 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 **🔤 Site Tools** (switch on under SiteCraft > Settings)
 - **Custom Fonts** – Upload your own fonts and use them in Elementor typography
 - **Custom Icons** – Add IcoMoon or Fontello icon packs to Elementor's icon picker
+- **CPT Builder** – Create custom post types and taxonomies without code, then design them with Theme Builder
 
 **🔧 For Developers**
 - Clean, documented codebase
@@ -52,7 +53,6 @@ SiteCraft is the artisan's toolkit for Elementor — a comprehensive collection 
 
 🛣️ **Roadmap (Coming Soon):**
 - ✅ **GSAP Animations** for smooth scroll and reveals
-- ✅ **Custom Post Type Builder** for advanced users
 - ✅ **WooCommerce Widgets** for online stores
 - ✅ **Premium Extension Ecosystem** with advanced features
 
@@ -144,7 +144,6 @@ Visit the [WordPress.org support forum](https://wordpress.org/support/plugin/sit
 = Will there be a premium version? =
 Yes! SiteCraft Pro is coming with advanced features:
 - GSAP Animations & Scroll Effects
-- Custom Post Type Builder
 - WooCommerce Widgets
 - Priority Support
 
@@ -190,6 +189,12 @@ SiteCraft includes a template library inside the Elementor editor. It loads read
 * Privacy policy: https://sitecraft.themeshala.com/privacy/
 
 == Changelog ==
+
+= 1.2.2 - 12/14/2026 =
+* New: CPT Builder - create custom post types and taxonomies without code, with presets, live URL preview, import/export and Export as PHP
+* New: Design single and archive pages of a new post type with Theme Builder in one click
+* Fix: Theme Builder archive templates now show on a category, tag or post type archive that has no posts yet
+* Fix: The header of the Custom Fonts and Custom Icons screens no longer scrolls sideways on phones
 
 = 1.2.1 - 12/14/2026 =
 * New: Custom Fonts - upload WOFF2, WOFF, TTF or OTF fonts, or pick them from the Media Library, and use them in Elementor typography

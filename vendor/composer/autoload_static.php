@@ -72,6 +72,8 @@ class ComposerStaticInit77403cb1a9a264d21d0698fa484f368e
         'SiteCraft\\Icons\\Admin_Page' => __DIR__ . '/../..' . '/includes/Icons/Admin_Page.php',
         'SiteCraft\\Icons\\Custom_Icons' => __DIR__ . '/../..' . '/includes/Icons/Custom_Icons.php',
         'SiteCraft\\Icons\\Icon_Pack' => __DIR__ . '/../..' . '/includes/Icons/Icon_Pack.php',
+        'SiteCraft\\PostTypes\\Admin_Page' => __DIR__ . '/../..' . '/includes/PostTypes/Admin_Page.php',
+        'SiteCraft\\PostTypes\\Post_Types' => __DIR__ . '/../..' . '/includes/PostTypes/Post_Types.php',
         'SiteCraft\\Template_Library\\Cache' => __DIR__ . '/../..' . '/includes/Template_Library/Cache.php',
         'SiteCraft\\Template_Library\\Importer' => __DIR__ . '/../..' . '/includes/Template_Library/Importer.php',
         'SiteCraft\\Template_Library\\License' => __DIR__ . '/../..' . '/includes/Template_Library/License.php',

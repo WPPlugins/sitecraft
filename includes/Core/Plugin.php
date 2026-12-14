@@ -16,6 +16,7 @@ use SiteCraft\Builder\Theme_Builder;
 use SiteCraft\Template_Library\Template_Library;
 use SiteCraft\Fonts\Custom_Fonts;
 use SiteCraft\Icons\Custom_Icons;
+use SiteCraft\PostTypes\Post_Types;
 
 // Exit if accessed directly.
 if (! defined('ABSPATH')) {
@@ -105,6 +106,10 @@ final class Plugin {
 
       if (\SiteCraft\sitecraft_is_advanced_enabled('enable_custom_icons')) {
         Custom_Icons::instance();
+      }
+
+      if (\SiteCraft\sitecraft_is_advanced_enabled('enable_post_types')) {
+        Post_Types::instance();
       }
     }
   }

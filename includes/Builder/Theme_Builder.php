@@ -848,9 +848,10 @@ class Theme_Builder {
         return true;
       }
 
-      $custom_archive = get_post_type() . '_archive';
-      if ($location === $custom_archive) {
-        return true;
+      foreach ($this->get_archive_post_types() as $post_type) {
+        if ($location === $post_type . '_archive') {
+          return true;
+        }
       }
     }
 
@@ -871,6 +872,32 @@ class Theme_Builder {
     }
 
     return false;
+  }
+
+  /**
+   * Post types the current archive belongs to, also when it has no posts yet.
+   *
+   * @return string[]
+   */
+  private function get_archive_post_types() {
+    if (is_post_type_archive()) {
+      return array_filter((array) get_query_var('post_type'));
+    }
+
+    $post_type = get_post_type();
+
+    if ($post_type) {
+      return [$post_type];
+    }
+
+    if (is_category() || is_tag() || is_tax()) {
+      $term     = get_queried_object();
+      $taxonomy = isset($term->taxonomy) ? get_taxonomy($term->taxonomy) : false;
+
+      return $taxonomy ? (array) $taxonomy->object_type : [];
+    }
+
+    return [];
   }
 
   /**
